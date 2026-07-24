@@ -2,265 +2,1057 @@
   {
     "country": "Poland",
     "iso": "PL",
-    "JRC": 872.8,
-    "IPCC": 711.6,
-    "NREL": 843.8,
-    "GTAP": 866.0,
-    "mean": 823.5,
-    "min": 711.6,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 460.7
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 404.2
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 866.0
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 711.6
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 872.8
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 843.8
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 805.5
+      }
+    ],
+    "mean": 709.2,
+    "min": 404.2,
     "max": 872.8
   },
   {
     "country": "Estonia",
     "iso": "EE",
-    "JRC": 725.2,
-    "IPCC": 782.3,
-    "NREL": 789.1,
-    "GTAP": 961.1,
-    "mean": 814.4,
-    "min": 725.2,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 290.9
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 260.7
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 961.1
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 782.3
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 725.2
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 789.1
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 582.8
+      }
+    ],
+    "mean": 627.4,
+    "min": 260.7,
     "max": 961.1
   },
   {
     "country": "Greece",
     "iso": "GR",
-    "JRC": 651.4,
-    "IPCC": 494.8,
-    "NREL": 553.9,
-    "GTAP": 840.3,
-    "mean": 635.1,
-    "min": 494.8,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 246.7
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 231.7
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 840.3
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 494.8
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 651.4
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 553.9
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 579.8
+      }
+    ],
+    "mean": 514.1,
+    "min": 231.7,
     "max": 840.3
   },
   {
     "country": "Czechia",
     "iso": "CZ",
-    "JRC": 624.1,
-    "IPCC": 452.1,
-    "NREL": 533.7,
-    "GTAP": 622.2,
-    "mean": 558.0,
-    "min": 452.1,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 304.7
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 307.8
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 622.2
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 452.1
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 624.1
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 533.7
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 542.3
+      }
+    ],
+    "mean": 483.8,
+    "min": 304.7,
     "max": 624.1
-  },
-  {
-    "country": "Netherlands",
-    "iso": "NL",
-    "JRC": 476.3,
-    "IPCC": 560.6,
-    "NREL": 618.3,
-    "GTAP": 516.7,
-    "mean": 543.0,
-    "min": 476.3,
-    "max": 618.3
-  },
-  {
-    "country": "Germany",
-    "iso": "DE",
-    "JRC": 441.6,
-    "IPCC": 409.9,
-    "NREL": 470.8,
-    "GTAP": 705.1,
-    "mean": 506.9,
-    "min": 409.9,
-    "max": 705.1
   },
   {
     "country": "Bulgaria",
     "iso": "BG",
-    "JRC": 573.8,
-    "IPCC": 414.8,
-    "NREL": 489.6,
-    "GTAP": 507.9,
-    "mean": 496.5,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 418.2
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 443.0
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 507.9
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 414.8
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 573.8
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 489.6
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 502.9
+      }
+    ],
+    "mean": 478.6,
     "min": 414.8,
     "max": 573.8
   },
   {
+    "country": "Netherlands",
+    "iso": "NL",
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 256.6
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 231.5
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 516.7
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 560.6
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 476.3
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 618.3
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 489.7
+      }
+    ],
+    "mean": 450.0,
+    "min": 231.5,
+    "max": 618.3
+  },
+  {
     "country": "Ireland",
     "iso": "IE",
-    "JRC": 401.1,
-    "IPCC": 453.5,
-    "NREL": 488.4,
-    "GTAP": 637.9,
-    "mean": 495.2,
-    "min": 401.1,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 343.1
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 328.6
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 637.9
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 453.5
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 401.1
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 488.4
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 405.7
+      }
+    ],
+    "mean": 436.9,
+    "min": 328.6,
     "max": 637.9
   },
   {
-    "country": "Portugal",
-    "iso": "PT",
-    "JRC": 352.7,
-    "IPCC": 383.2,
-    "NREL": 420.9,
-    "GTAP": 566.0,
-    "mean": 430.7,
-    "min": 352.7,
-    "max": 566.0
+    "country": "Germany",
+    "iso": "DE",
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 206.5
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 186.8
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 705.1
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 409.9
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 441.6
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 470.8
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 469.7
+      }
+    ],
+    "mean": 412.9,
+    "min": 186.8,
+    "max": 705.1
   },
   {
     "country": "Romania",
     "iso": "RO",
-    "JRC": 503.4,
-    "IPCC": 317.8,
-    "NREL": 358.5,
-    "GTAP": 451.3,
-    "mean": 407.8,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 360.5
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 360.5
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 451.3
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 317.8
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 503.4
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 358.5
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 369.2
+      }
+    ],
+    "mean": 388.7,
     "min": 317.8,
     "max": 503.4
   },
   {
-    "country": "Italy",
-    "iso": "IT",
-    "JRC": 382.0,
-    "IPCC": 322.4,
-    "NREL": 339.9,
-    "GTAP": 392.2,
-    "mean": 359.1,
-    "min": 322.4,
-    "max": 392.2
+    "country": "Portugal",
+    "iso": "PT",
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 290.2
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 250.6
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 566.0
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 383.2
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 352.7
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 420.9
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 433.8
+      }
+    ],
+    "mean": 385.3,
+    "min": 250.6,
+    "max": 566.0
   },
   {
-    "country": "Croatia",
-    "iso": "HR",
-    "JRC": 386.0,
-    "IPCC": 246.7,
-    "NREL": 259.0,
-    "GTAP": 376.7,
-    "mean": 317.1,
-    "min": 246.7,
-    "max": 386.0
+    "country": "Italy",
+    "iso": "IT",
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 243.3
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 226.8
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 392.2
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 322.4
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 382.0
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 339.9
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 392.8
+      }
+    ],
+    "mean": 328.5,
+    "min": 226.8,
+    "max": 392.8
   },
   {
     "country": "Spain",
     "iso": "ES",
-    "JRC": 301.5,
-    "IPCC": 280.2,
-    "NREL": 307.7,
-    "GTAP": 367.3,
-    "mean": 314.2,
-    "min": 280.2,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 259.9
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 214.7
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 367.3
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 280.2
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 301.5
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 307.7
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 329.2
+      }
+    ],
+    "mean": 294.4,
+    "min": 214.7,
     "max": 367.3
   },
   {
     "country": "Slovenia",
     "iso": "SI",
-    "JRC": 249.6,
-    "IPCC": 259.3,
-    "NREL": 302.4,
-    "GTAP": 433.7,
-    "mean": 311.2,
-    "min": 249.6,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 217.9
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 152.8
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 433.7
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 259.3
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 249.6
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 302.4
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 318.4
+      }
+    ],
+    "mean": 276.3,
+    "min": 152.8,
     "max": 433.7
+  },
+  {
+    "country": "Croatia",
+    "iso": "HR",
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 213.1
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 180.1
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 376.7
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 246.7
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 386.0
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 259.0
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 255.7
+      }
+    ],
+    "mean": 273.9,
+    "min": 180.1,
+    "max": 386.0
   },
   {
     "country": "Hungary",
     "iso": "HU",
-    "JRC": 289.2,
-    "IPCC": 270.0,
-    "NREL": 296.5,
-    "GTAP": 318.2,
-    "mean": 293.5,
-    "min": 270.0,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 152.7
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 158.8
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 318.2
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 270.0
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 289.2
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 296.5
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 290.7
+      }
+    ],
+    "mean": 253.7,
+    "min": 152.7,
     "max": 318.2
   },
   {
     "country": "Slovakia",
     "iso": "SK",
-    "JRC": 397.3,
-    "IPCC": 133.5,
-    "NREL": 147.2,
-    "GTAP": 350.9,
-    "mean": 257.2,
-    "min": 133.5,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 168.0
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 107.6
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 350.9
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 133.5
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 397.3
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 147.2
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 183.1
+      }
+    ],
+    "mean": 212.5,
+    "min": 107.6,
     "max": 397.3
-  },
-  {
-    "country": "Latvia",
-    "iso": "LV",
-    "JRC": 477.0,
-    "IPCC": 149.2,
-    "NREL": 139.7,
-    "GTAP": 200.1,
-    "mean": 241.5,
-    "min": 139.7,
-    "max": 477.0
   },
   {
     "country": "Denmark",
     "iso": "DK",
-    "JRC": 170.6,
-    "IPCC": 262.8,
-    "NREL": 293.7,
-    "GTAP": 208.3,
-    "mean": 233.8,
-    "min": 170.6,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 30.1
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 17.2
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 208.3
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 262.8
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 170.6
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 293.7
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 282.9
+      }
+    ],
+    "mean": 180.8,
+    "min": 17.2,
     "max": 293.7
-  },
-  {
-    "country": "Austria",
-    "iso": "AT",
-    "JRC": 292.5,
-    "IPCC": 131.2,
-    "NREL": 126.8,
-    "GTAP": 252.5,
-    "mean": 200.8,
-    "min": 126.8,
-    "max": 292.5
   },
   {
     "country": "Belgium",
     "iso": "BE",
-    "JRC": 230.4,
-    "IPCC": 163.1,
-    "NREL": 163.0,
-    "GTAP": 235.6,
-    "mean": 198.0,
-    "min": 163.0,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 150.6
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 133.1
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 235.6
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 163.1
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 230.4
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 163.0
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 159.5
+      }
+    ],
+    "mean": 176.5,
+    "min": 133.1,
     "max": 235.6
+  },
+  {
+    "country": "Latvia",
+    "iso": "LV",
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 55.1
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 35.4
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 200.1
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 149.2
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 477.0
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 139.7
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 140.8
+      }
+    ],
+    "mean": 171.0,
+    "min": 35.4,
+    "max": 477.0
+  },
+  {
+    "country": "Austria",
+    "iso": "AT",
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 73.6
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 64.3
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 252.5
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 131.2
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 292.5
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 126.8
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 162.9
+      }
+    ],
+    "mean": 157.7,
+    "min": 64.3,
+    "max": 292.5
   },
   {
     "country": "Finland",
     "iso": "FI",
-    "JRC": 95.5,
-    "IPCC": 200.9,
-    "NREL": 223.2,
-    "GTAP": 226.9,
-    "mean": 186.6,
-    "min": 95.5,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 70.9
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 62.9
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 226.9
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 200.9
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 95.5
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 223.2
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 186.2
+      }
+    ],
+    "mean": 152.4,
+    "min": 62.9,
     "max": 226.9
   },
   {
     "country": "Lithuania",
     "iso": "LT",
-    "JRC": 89.0,
-    "IPCC": 146.6,
-    "NREL": 142.6,
-    "GTAP": 93.1,
-    "mean": 117.8,
-    "min": 89.0,
-    "max": 146.6
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 44.8
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 36.8
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 93.1
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 146.6
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 89.0
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 142.6
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 182.6
+      }
+    ],
+    "mean": 105.1,
+    "min": 36.8,
+    "max": 182.6
   },
   {
     "country": "France",
     "iso": "FR",
-    "JRC": 86.1,
-    "IPCC": 72.3,
-    "NREL": 74.7,
-    "GTAP": 134.7,
-    "mean": 91.9,
-    "min": 72.3,
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 62.8
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 63.0
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 134.7
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 72.3
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 86.1
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 74.7
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 78.3
+      }
+    ],
+    "mean": 81.7,
+    "min": 62.8,
     "max": 134.7
   },
   {
     "country": "Sweden",
     "iso": "SE",
-    "JRC": 27.5,
-    "IPCC": 17.2,
-    "NREL": 12.0,
-    "GTAP": 38.4,
-    "mean": 23.8,
-    "min": 12.0,
-    "max": 38.4
+    "sources": [
+      {
+        "name": "EXIOBASE ixi",
+        "family": "IO",
+        "value": 9.5
+      },
+      {
+        "name": "EXIOBASE pxp",
+        "family": "IO",
+        "value": 8.7
+      },
+      {
+        "name": "GTAP",
+        "family": "IO",
+        "value": 38.4
+      },
+      {
+        "name": "IPCC",
+        "family": "LCA",
+        "value": 17.2
+      },
+      {
+        "name": "JRC",
+        "family": "LCA",
+        "value": 27.5
+      },
+      {
+        "name": "NREL",
+        "family": "LCA",
+        "value": 12.0
+      },
+      {
+        "name": "EMBER",
+        "family": "OPER",
+        "value": 42.5
+      }
+    ],
+    "mean": 22.3,
+    "min": 8.7,
+    "max": 42.5
   }
 ]

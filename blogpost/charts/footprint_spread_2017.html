@@ -4,7 +4,7 @@
     --surface-1:#fcfcfb; --page:#f9f9f7;
     --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
     --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,0.10);
-    --nrel:#2a78d6; --ipcc:#eb6834; --jrc:#1baf7a; --gtap:#0b0b0b;
+    --io:#2a78d6; --lca:#eb6834; --oper:#1baf7a;
     background:var(--surface-1); color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
     max-width:820px; margin:0 auto; padding:20px 20px 16px;
@@ -14,62 +14,61 @@
     color-scheme:dark;
     --surface-1:#1a1a19; --page:#0d0d0d; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
     --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10);
-    --nrel:#3987e5; --ipcc:#d95926; --jrc:#199e70; --gtap:#ffffff;
+    --io:#3987e5; --lca:#d95926; --oper:#199e70;
   }}
   :root[data-theme="dark"] .efp-chart{
     color-scheme:dark;
     --surface-1:#1a1a19; --page:#0d0d0d; --ink:#fff; --ink-2:#c3c2b7; --muted:#898781;
     --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10);
-    --nrel:#3987e5; --ipcc:#d95926; --jrc:#199e70; --gtap:#ffffff;
+    --io:#3987e5; --lca:#d95926; --oper:#199e70;
   }
   .efp-chart *{box-sizing:border-box}
   .efp-title{font-size:1.15rem; font-weight:650; margin:0 0 3px; letter-spacing:-.01em}
-  .efp-sub{font-size:.85rem; color:var(--ink-2); margin:0 0 14px; line-height:1.45; max-width:64ch}
+  .efp-sub{font-size:.85rem; color:var(--ink-2); margin:0 0 14px; line-height:1.45; max-width:66ch}
   .efp-controls{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between; margin-bottom:6px}
   .efp-legend{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center}
   .efp-leg{display:inline-flex; align-items:center; gap:7px; font-size:.8rem; color:var(--ink-2)}
-  .efp-sw{width:12px; height:12px; flex:0 0 auto}
-  .efp-sw.dot{border-radius:50%}
-  .efp-sw.dia{transform:rotate(45deg); border-radius:2px}
+  .efp-leg small{color:var(--muted)}
+  .efp-sw{width:12px; height:12px; border-radius:50%; flex:0 0 auto}
   .efp-toggle{display:inline-flex; border:1px solid var(--ring); border-radius:8px; overflow:hidden}
   .efp-toggle button{font:inherit; font-size:.78rem; color:var(--ink-2); background:transparent; border:0; padding:5px 12px; cursor:pointer}
   .efp-toggle button.on{background:var(--ink); color:var(--surface-1)}
   .efp-chartwrap{overflow-x:auto}
-  .efp-chartwrap svg{display:block; width:100%; height:auto; min-width:520px}
+  .efp-chartwrap svg{display:block; width:100%; height:auto; min-width:540px}
   text{font-family:inherit}
   .efp-grid line{stroke:var(--grid); stroke-width:1}
   .efp-axis text{fill:var(--muted); font-size:11px}
   .efp-ylab{fill:var(--ink-2); font-size:11.5px}
-  .efp-range{stroke:var(--muted); stroke-width:2; stroke-linecap:round; opacity:.45}
-  .efp-mk{stroke:var(--surface-1); stroke-width:1.6; cursor:pointer}
-  .efp-mk.nrel{fill:var(--nrel)} .efp-mk.ipcc{fill:var(--ipcc)} .efp-mk.jrc{fill:var(--jrc)}
-  .efp-mk.gtap{fill:var(--gtap)}
+  .efp-range{stroke:var(--muted); stroke-width:2; stroke-linecap:round; opacity:.4}
+  .efp-mk{stroke:var(--surface-1); stroke-width:1.5; cursor:pointer}
+  .efp-mk.io{fill:var(--io)} .efp-mk.lca{fill:var(--lca)} .efp-mk.oper{fill:var(--oper)}
   .efp-row:hover .efp-rowbg{fill:var(--ink); opacity:.04}
   .efp-rowbg{fill:transparent}
   .efp-tt{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--surface-1);
-    font-size:.76rem; line-height:1.35; padding:6px 9px; border-radius:6px; box-shadow:0 2px 10px rgba(0,0,0,.25); max-width:220px}
+    font-size:.76rem; line-height:1.4; padding:6px 9px; border-radius:6px; box-shadow:0 2px 10px rgba(0,0,0,.25); max-width:240px}
   .efp-tt b{font-weight:650} .efp-tt .v{font-variant-numeric:tabular-nums}
   .efp-tablewrap{overflow-x:auto; margin-top:4px}
-  table.efp-tab{border-collapse:collapse; width:100%; font-size:.8rem}
-  table.efp-tab th, table.efp-tab td{padding:5px 9px; text-align:right; border-bottom:1px solid var(--grid); font-variant-numeric:tabular-nums}
-  table.efp-tab th:first-child, table.efp-tab td:first-child{text-align:left; font-variant-numeric:normal}
+  table.efp-tab{border-collapse:collapse; width:100%; font-size:.78rem}
+  table.efp-tab th, table.efp-tab td{padding:5px 8px; text-align:right; border-bottom:1px solid var(--grid); font-variant-numeric:tabular-nums; white-space:nowrap}
+  table.efp-tab th:first-child, table.efp-tab td:first-child{text-align:left; font-variant-numeric:normal; position:sticky; left:0; background:var(--surface-1)}
   table.efp-tab thead th{color:var(--ink-2); font-weight:600; border-bottom:1.5px solid var(--axis)}
-  .efp-foot{font-size:.72rem; color:var(--muted); margin:12px 0 0; line-height:1.4}
+  .efp-foot{font-size:.72rem; color:var(--muted); margin:12px 0 0; line-height:1.45}
   [hidden]{display:none !important}
 </style>
 
 <div class="efp-chart" data-palette="#2a78d6,#eb6834,#1baf7a">
-  <h3 class="efp-title">The carbon footprint of a country's electricity depends on who you ask</h3>
-  <p class="efp-sub">Life-cycle GHG footprint of electricity generation, 2017, gCO₂eq/kWh — the same country estimated by four
-    databases. Three are life-cycle inventories (<b>NREL</b>, <b>IPCC</b>, <b>JRC</b>); <b>GTAP</b> is a monetary
-    input–output model (◆). The gap between them, per country, is the methodological spread.</p>
+  <h3 class="efp-title">Same country, same year — seven answers for the carbon footprint of electricity</h3>
+  <p class="efp-sub">Electricity GHG estimate, 2017, gCO₂eq/kWh, for 24 EU countries — each estimated by seven nxbase sources,
+    grouped by method: <b style="color:var(--io)">economic input–output</b> (GTAP, EXIOBASE ixi/pxp),
+    <b style="color:var(--lca)">life-cycle inventory</b> (NREL, IPCC, JRC), and the
+    <b style="color:var(--oper)">operational grid rate</b> (EMBER, direct CO₂, no upstream). The bar per country is the
+    spread — the methodological uncertainty, often a factor of two or more.</p>
 
   <div class="efp-controls">
     <div class="efp-legend" role="list">
-      <span class="efp-leg" role="listitem"><span class="efp-sw dot" style="background:var(--nrel)"></span>NREL (LCA)</span>
-      <span class="efp-leg" role="listitem"><span class="efp-sw dot" style="background:var(--ipcc)"></span>IPCC (LCA)</span>
-      <span class="efp-leg" role="listitem"><span class="efp-sw dot" style="background:var(--jrc)"></span>JRC (LCA)</span>
-      <span class="efp-leg" role="listitem"><span class="efp-sw dia" style="background:var(--gtap)"></span>GTAP (monetary IO)</span>
+      <span class="efp-leg" role="listitem"><span class="efp-sw" style="background:var(--io)"></span>Input–output <small>· GTAP, EXIOBASE</small></span>
+      <span class="efp-leg" role="listitem"><span class="efp-sw" style="background:var(--lca)"></span>Life-cycle <small>· NREL, IPCC, JRC</small></span>
+      <span class="efp-leg" role="listitem"><span class="efp-sw" style="background:var(--oper)"></span>Operational <small>· EMBER</small></span>
     </div>
     <div class="efp-toggle" role="tablist">
       <button data-view="chart" class="on" role="tab" aria-selected="true">Chart</button>
@@ -79,32 +78,33 @@
 
   <div class="efp-chartwrap" id="efp-chartwrap"></div>
   <div class="efp-tablewrap" id="efp-tablewrap" hidden></div>
-  <p class="efp-foot">Data: eNextGen <b>nxbase</b> (open tier, anonymous query) — elaborated from GTAP 11, and NREL / IPCC / JRC
-    life-cycle factors applied to national generation mixes (Citterio et al., JIE 2026). Countries with all four sources shown.</p>
+  <p class="efp-foot">Data: eNextGen <b>nxbase</b> (open tier, anonymous query) — GTAP &amp; EXIOBASE monetary and NREL / IPCC /
+    JRC life-cycle factors applied to national generation mixes (Citterio et al., JIE 2026); EMBER operational CO₂ intensity.
+    Countries carrying all six footprint sources shown, sorted by mean.</p>
 </div>
 
 <script>
-const DATA = [{"country": "Poland", "iso": "PL", "JRC": 872.8, "IPCC": 711.6, "NREL": 843.8, "GTAP": 866.0, "mean": 823.5, "min": 711.6, "max": 872.8}, {"country": "Estonia", "iso": "EE", "JRC": 725.2, "IPCC": 782.3, "NREL": 789.1, "GTAP": 961.1, "mean": 814.4, "min": 725.2, "max": 961.1}, {"country": "Greece", "iso": "GR", "JRC": 651.4, "IPCC": 494.8, "NREL": 553.9, "GTAP": 840.3, "mean": 635.1, "min": 494.8, "max": 840.3}, {"country": "Czechia", "iso": "CZ", "JRC": 624.1, "IPCC": 452.1, "NREL": 533.7, "GTAP": 622.2, "mean": 558.0, "min": 452.1, "max": 624.1}, {"country": "Netherlands", "iso": "NL", "JRC": 476.3, "IPCC": 560.6, "NREL": 618.3, "GTAP": 516.7, "mean": 543.0, "min": 476.3, "max": 618.3}, {"country": "Germany", "iso": "DE", "JRC": 441.6, "IPCC": 409.9, "NREL": 470.8, "GTAP": 705.1, "mean": 506.9, "min": 409.9, "max": 705.1}, {"country": "Bulgaria", "iso": "BG", "JRC": 573.8, "IPCC": 414.8, "NREL": 489.6, "GTAP": 507.9, "mean": 496.5, "min": 414.8, "max": 573.8}, {"country": "Ireland", "iso": "IE", "JRC": 401.1, "IPCC": 453.5, "NREL": 488.4, "GTAP": 637.9, "mean": 495.2, "min": 401.1, "max": 637.9}, {"country": "Portugal", "iso": "PT", "JRC": 352.7, "IPCC": 383.2, "NREL": 420.9, "GTAP": 566.0, "mean": 430.7, "min": 352.7, "max": 566.0}, {"country": "Romania", "iso": "RO", "JRC": 503.4, "IPCC": 317.8, "NREL": 358.5, "GTAP": 451.3, "mean": 407.8, "min": 317.8, "max": 503.4}, {"country": "Italy", "iso": "IT", "JRC": 382.0, "IPCC": 322.4, "NREL": 339.9, "GTAP": 392.2, "mean": 359.1, "min": 322.4, "max": 392.2}, {"country": "Croatia", "iso": "HR", "JRC": 386.0, "IPCC": 246.7, "NREL": 259.0, "GTAP": 376.7, "mean": 317.1, "min": 246.7, "max": 386.0}, {"country": "Spain", "iso": "ES", "JRC": 301.5, "IPCC": 280.2, "NREL": 307.7, "GTAP": 367.3, "mean": 314.2, "min": 280.2, "max": 367.3}, {"country": "Slovenia", "iso": "SI", "JRC": 249.6, "IPCC": 259.3, "NREL": 302.4, "GTAP": 433.7, "mean": 311.2, "min": 249.6, "max": 433.7}, {"country": "Hungary", "iso": "HU", "JRC": 289.2, "IPCC": 270.0, "NREL": 296.5, "GTAP": 318.2, "mean": 293.5, "min": 270.0, "max": 318.2}, {"country": "Slovakia", "iso": "SK", "JRC": 397.3, "IPCC": 133.5, "NREL": 147.2, "GTAP": 350.9, "mean": 257.2, "min": 133.5, "max": 397.3}, {"country": "Latvia", "iso": "LV", "JRC": 477.0, "IPCC": 149.2, "NREL": 139.7, "GTAP": 200.1, "mean": 241.5, "min": 139.7, "max": 477.0}, {"country": "Denmark", "iso": "DK", "JRC": 170.6, "IPCC": 262.8, "NREL": 293.7, "GTAP": 208.3, "mean": 233.8, "min": 170.6, "max": 293.7}, {"country": "Austria", "iso": "AT", "JRC": 292.5, "IPCC": 131.2, "NREL": 126.8, "GTAP": 252.5, "mean": 200.8, "min": 126.8, "max": 292.5}, {"country": "Belgium", "iso": "BE", "JRC": 230.4, "IPCC": 163.1, "NREL": 163.0, "GTAP": 235.6, "mean": 198.0, "min": 163.0, "max": 235.6}, {"country": "Finland", "iso": "FI", "JRC": 95.5, "IPCC": 200.9, "NREL": 223.2, "GTAP": 226.9, "mean": 186.6, "min": 95.5, "max": 226.9}, {"country": "Lithuania", "iso": "LT", "JRC": 89.0, "IPCC": 146.6, "NREL": 142.6, "GTAP": 93.1, "mean": 117.8, "min": 89.0, "max": 146.6}, {"country": "France", "iso": "FR", "JRC": 86.1, "IPCC": 72.3, "NREL": 74.7, "GTAP": 134.7, "mean": 91.9, "min": 72.3, "max": 134.7}, {"country": "Sweden", "iso": "SE", "JRC": 27.5, "IPCC": 17.2, "NREL": 12.0, "GTAP": 38.4, "mean": 23.8, "min": 12.0, "max": 38.4}];
+const DATA = [{"country": "Poland", "iso": "PL", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 460.7}, {"name": "EXIOBASE pxp", "family": "IO", "value": 404.2}, {"name": "GTAP", "family": "IO", "value": 866.0}, {"name": "IPCC", "family": "LCA", "value": 711.6}, {"name": "JRC", "family": "LCA", "value": 872.8}, {"name": "NREL", "family": "LCA", "value": 843.8}, {"name": "EMBER", "family": "OPER", "value": 805.5}], "mean": 709.2, "min": 404.2, "max": 872.8}, {"country": "Estonia", "iso": "EE", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 290.9}, {"name": "EXIOBASE pxp", "family": "IO", "value": 260.7}, {"name": "GTAP", "family": "IO", "value": 961.1}, {"name": "IPCC", "family": "LCA", "value": 782.3}, {"name": "JRC", "family": "LCA", "value": 725.2}, {"name": "NREL", "family": "LCA", "value": 789.1}, {"name": "EMBER", "family": "OPER", "value": 582.8}], "mean": 627.4, "min": 260.7, "max": 961.1}, {"country": "Greece", "iso": "GR", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 246.7}, {"name": "EXIOBASE pxp", "family": "IO", "value": 231.7}, {"name": "GTAP", "family": "IO", "value": 840.3}, {"name": "IPCC", "family": "LCA", "value": 494.8}, {"name": "JRC", "family": "LCA", "value": 651.4}, {"name": "NREL", "family": "LCA", "value": 553.9}, {"name": "EMBER", "family": "OPER", "value": 579.8}], "mean": 514.1, "min": 231.7, "max": 840.3}, {"country": "Czechia", "iso": "CZ", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 304.7}, {"name": "EXIOBASE pxp", "family": "IO", "value": 307.8}, {"name": "GTAP", "family": "IO", "value": 622.2}, {"name": "IPCC", "family": "LCA", "value": 452.1}, {"name": "JRC", "family": "LCA", "value": 624.1}, {"name": "NREL", "family": "LCA", "value": 533.7}, {"name": "EMBER", "family": "OPER", "value": 542.3}], "mean": 483.8, "min": 304.7, "max": 624.1}, {"country": "Bulgaria", "iso": "BG", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 418.2}, {"name": "EXIOBASE pxp", "family": "IO", "value": 443.0}, {"name": "GTAP", "family": "IO", "value": 507.9}, {"name": "IPCC", "family": "LCA", "value": 414.8}, {"name": "JRC", "family": "LCA", "value": 573.8}, {"name": "NREL", "family": "LCA", "value": 489.6}, {"name": "EMBER", "family": "OPER", "value": 502.9}], "mean": 478.6, "min": 414.8, "max": 573.8}, {"country": "Netherlands", "iso": "NL", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 256.6}, {"name": "EXIOBASE pxp", "family": "IO", "value": 231.5}, {"name": "GTAP", "family": "IO", "value": 516.7}, {"name": "IPCC", "family": "LCA", "value": 560.6}, {"name": "JRC", "family": "LCA", "value": 476.3}, {"name": "NREL", "family": "LCA", "value": 618.3}, {"name": "EMBER", "family": "OPER", "value": 489.7}], "mean": 450.0, "min": 231.5, "max": 618.3}, {"country": "Ireland", "iso": "IE", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 343.1}, {"name": "EXIOBASE pxp", "family": "IO", "value": 328.6}, {"name": "GTAP", "family": "IO", "value": 637.9}, {"name": "IPCC", "family": "LCA", "value": 453.5}, {"name": "JRC", "family": "LCA", "value": 401.1}, {"name": "NREL", "family": "LCA", "value": 488.4}, {"name": "EMBER", "family": "OPER", "value": 405.7}], "mean": 436.9, "min": 328.6, "max": 637.9}, {"country": "Germany", "iso": "DE", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 206.5}, {"name": "EXIOBASE pxp", "family": "IO", "value": 186.8}, {"name": "GTAP", "family": "IO", "value": 705.1}, {"name": "IPCC", "family": "LCA", "value": 409.9}, {"name": "JRC", "family": "LCA", "value": 441.6}, {"name": "NREL", "family": "LCA", "value": 470.8}, {"name": "EMBER", "family": "OPER", "value": 469.7}], "mean": 412.9, "min": 186.8, "max": 705.1}, {"country": "Romania", "iso": "RO", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 360.5}, {"name": "EXIOBASE pxp", "family": "IO", "value": 360.5}, {"name": "GTAP", "family": "IO", "value": 451.3}, {"name": "IPCC", "family": "LCA", "value": 317.8}, {"name": "JRC", "family": "LCA", "value": 503.4}, {"name": "NREL", "family": "LCA", "value": 358.5}, {"name": "EMBER", "family": "OPER", "value": 369.2}], "mean": 388.7, "min": 317.8, "max": 503.4}, {"country": "Portugal", "iso": "PT", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 290.2}, {"name": "EXIOBASE pxp", "family": "IO", "value": 250.6}, {"name": "GTAP", "family": "IO", "value": 566.0}, {"name": "IPCC", "family": "LCA", "value": 383.2}, {"name": "JRC", "family": "LCA", "value": 352.7}, {"name": "NREL", "family": "LCA", "value": 420.9}, {"name": "EMBER", "family": "OPER", "value": 433.8}], "mean": 385.3, "min": 250.6, "max": 566.0}, {"country": "Italy", "iso": "IT", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 243.3}, {"name": "EXIOBASE pxp", "family": "IO", "value": 226.8}, {"name": "GTAP", "family": "IO", "value": 392.2}, {"name": "IPCC", "family": "LCA", "value": 322.4}, {"name": "JRC", "family": "LCA", "value": 382.0}, {"name": "NREL", "family": "LCA", "value": 339.9}, {"name": "EMBER", "family": "OPER", "value": 392.8}], "mean": 328.5, "min": 226.8, "max": 392.8}, {"country": "Spain", "iso": "ES", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 259.9}, {"name": "EXIOBASE pxp", "family": "IO", "value": 214.7}, {"name": "GTAP", "family": "IO", "value": 367.3}, {"name": "IPCC", "family": "LCA", "value": 280.2}, {"name": "JRC", "family": "LCA", "value": 301.5}, {"name": "NREL", "family": "LCA", "value": 307.7}, {"name": "EMBER", "family": "OPER", "value": 329.2}], "mean": 294.4, "min": 214.7, "max": 367.3}, {"country": "Slovenia", "iso": "SI", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 217.9}, {"name": "EXIOBASE pxp", "family": "IO", "value": 152.8}, {"name": "GTAP", "family": "IO", "value": 433.7}, {"name": "IPCC", "family": "LCA", "value": 259.3}, {"name": "JRC", "family": "LCA", "value": 249.6}, {"name": "NREL", "family": "LCA", "value": 302.4}, {"name": "EMBER", "family": "OPER", "value": 318.4}], "mean": 276.3, "min": 152.8, "max": 433.7}, {"country": "Croatia", "iso": "HR", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 213.1}, {"name": "EXIOBASE pxp", "family": "IO", "value": 180.1}, {"name": "GTAP", "family": "IO", "value": 376.7}, {"name": "IPCC", "family": "LCA", "value": 246.7}, {"name": "JRC", "family": "LCA", "value": 386.0}, {"name": "NREL", "family": "LCA", "value": 259.0}, {"name": "EMBER", "family": "OPER", "value": 255.7}], "mean": 273.9, "min": 180.1, "max": 386.0}, {"country": "Hungary", "iso": "HU", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 152.7}, {"name": "EXIOBASE pxp", "family": "IO", "value": 158.8}, {"name": "GTAP", "family": "IO", "value": 318.2}, {"name": "IPCC", "family": "LCA", "value": 270.0}, {"name": "JRC", "family": "LCA", "value": 289.2}, {"name": "NREL", "family": "LCA", "value": 296.5}, {"name": "EMBER", "family": "OPER", "value": 290.7}], "mean": 253.7, "min": 152.7, "max": 318.2}, {"country": "Slovakia", "iso": "SK", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 168.0}, {"name": "EXIOBASE pxp", "family": "IO", "value": 107.6}, {"name": "GTAP", "family": "IO", "value": 350.9}, {"name": "IPCC", "family": "LCA", "value": 133.5}, {"name": "JRC", "family": "LCA", "value": 397.3}, {"name": "NREL", "family": "LCA", "value": 147.2}, {"name": "EMBER", "family": "OPER", "value": 183.1}], "mean": 212.5, "min": 107.6, "max": 397.3}, {"country": "Denmark", "iso": "DK", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 30.1}, {"name": "EXIOBASE pxp", "family": "IO", "value": 17.2}, {"name": "GTAP", "family": "IO", "value": 208.3}, {"name": "IPCC", "family": "LCA", "value": 262.8}, {"name": "JRC", "family": "LCA", "value": 170.6}, {"name": "NREL", "family": "LCA", "value": 293.7}, {"name": "EMBER", "family": "OPER", "value": 282.9}], "mean": 180.8, "min": 17.2, "max": 293.7}, {"country": "Belgium", "iso": "BE", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 150.6}, {"name": "EXIOBASE pxp", "family": "IO", "value": 133.1}, {"name": "GTAP", "family": "IO", "value": 235.6}, {"name": "IPCC", "family": "LCA", "value": 163.1}, {"name": "JRC", "family": "LCA", "value": 230.4}, {"name": "NREL", "family": "LCA", "value": 163.0}, {"name": "EMBER", "family": "OPER", "value": 159.5}], "mean": 176.5, "min": 133.1, "max": 235.6}, {"country": "Latvia", "iso": "LV", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 55.1}, {"name": "EXIOBASE pxp", "family": "IO", "value": 35.4}, {"name": "GTAP", "family": "IO", "value": 200.1}, {"name": "IPCC", "family": "LCA", "value": 149.2}, {"name": "JRC", "family": "LCA", "value": 477.0}, {"name": "NREL", "family": "LCA", "value": 139.7}, {"name": "EMBER", "family": "OPER", "value": 140.8}], "mean": 171.0, "min": 35.4, "max": 477.0}, {"country": "Austria", "iso": "AT", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 73.6}, {"name": "EXIOBASE pxp", "family": "IO", "value": 64.3}, {"name": "GTAP", "family": "IO", "value": 252.5}, {"name": "IPCC", "family": "LCA", "value": 131.2}, {"name": "JRC", "family": "LCA", "value": 292.5}, {"name": "NREL", "family": "LCA", "value": 126.8}, {"name": "EMBER", "family": "OPER", "value": 162.9}], "mean": 157.7, "min": 64.3, "max": 292.5}, {"country": "Finland", "iso": "FI", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 70.9}, {"name": "EXIOBASE pxp", "family": "IO", "value": 62.9}, {"name": "GTAP", "family": "IO", "value": 226.9}, {"name": "IPCC", "family": "LCA", "value": 200.9}, {"name": "JRC", "family": "LCA", "value": 95.5}, {"name": "NREL", "family": "LCA", "value": 223.2}, {"name": "EMBER", "family": "OPER", "value": 186.2}], "mean": 152.4, "min": 62.9, "max": 226.9}, {"country": "Lithuania", "iso": "LT", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 44.8}, {"name": "EXIOBASE pxp", "family": "IO", "value": 36.8}, {"name": "GTAP", "family": "IO", "value": 93.1}, {"name": "IPCC", "family": "LCA", "value": 146.6}, {"name": "JRC", "family": "LCA", "value": 89.0}, {"name": "NREL", "family": "LCA", "value": 142.6}, {"name": "EMBER", "family": "OPER", "value": 182.6}], "mean": 105.1, "min": 36.8, "max": 182.6}, {"country": "France", "iso": "FR", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 62.8}, {"name": "EXIOBASE pxp", "family": "IO", "value": 63.0}, {"name": "GTAP", "family": "IO", "value": 134.7}, {"name": "IPCC", "family": "LCA", "value": 72.3}, {"name": "JRC", "family": "LCA", "value": 86.1}, {"name": "NREL", "family": "LCA", "value": 74.7}, {"name": "EMBER", "family": "OPER", "value": 78.3}], "mean": 81.7, "min": 62.8, "max": 134.7}, {"country": "Sweden", "iso": "SE", "sources": [{"name": "EXIOBASE ixi", "family": "IO", "value": 9.5}, {"name": "EXIOBASE pxp", "family": "IO", "value": 8.7}, {"name": "GTAP", "family": "IO", "value": 38.4}, {"name": "IPCC", "family": "LCA", "value": 17.2}, {"name": "JRC", "family": "LCA", "value": 27.5}, {"name": "NREL", "family": "LCA", "value": 12.0}, {"name": "EMBER", "family": "OPER", "value": 42.5}], "mean": 22.3, "min": 8.7, "max": 42.5}];
 (function(){
   const root = document.currentScript.previousElementSibling;
   const wrap = root.querySelector('#efp-chartwrap');
   const tblwrap = root.querySelector('#efp-tablewrap');
-  const SERIES = [['NREL','nrel','dot'],['IPCC','ipcc','dot'],['JRC','jrc','dot'],['GTAP','gtap','dia']];
+  const FAMCLS = {IO:'io', LCA:'lca', OPER:'oper'};
+  const FAMLAB = {IO:'input–output', LCA:'life-cycle', OPER:'operational (direct CO₂)'};
+  const SRC_ORDER = ['GTAP','EXIOBASE ixi','EXIOBASE pxp','NREL','IPCC','JRC','EMBER'];
 
-  // ---- layout ----
-  const M = {t:14, r:18, b:34, l:104}, rowH = 24, W = 760;
+  const M = {t:14, r:18, b:34, l:104}, rowH = 25, W = 760;
   const H = M.t + DATA.length*rowH + M.b;
-  const xmax = Math.ceil(Math.max(...DATA.map(d=>d.max))/200)*200; // 1000
+  const xmax = Math.ceil(Math.max(...DATA.map(d=>d.max))/200)*200;
   const x = v => M.l + (v/xmax)*(W - M.l - M.r);
   const yc = i => M.t + i*rowH + rowH/2;
   const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dot plot of electricity carbon footprint by country and source, 2017">`;
-  // gridlines + x ticks
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dot plot of electricity carbon footprint by country and source family, 2017">`;
   s += `<g class="efp-grid">`;
-  for(let v=0; v<=xmax; v+=200){ s += `<line x1="${x(v)}" y1="${M.t-2}" x2="${x(v)}" y2="${H-M.b+4}"/>`; }
+  for(let v=0; v<=xmax; v+=200) s += `<line x1="${x(v)}" y1="${M.t-2}" x2="${x(v)}" y2="${H-M.b+4}"/>`;
   s += `</g><g class="efp-axis">`;
-  for(let v=0; v<=xmax; v+=200){ s += `<text x="${x(v)}" y="${H-M.b+18}" text-anchor="middle">${v}</text>`; }
+  for(let v=0; v<=xmax; v+=200) s += `<text x="${x(v)}" y="${H-M.b+18}" text-anchor="middle">${v}</text>`;
   s += `</g>`;
 
   DATA.forEach((d,i)=>{
@@ -113,41 +113,42 @@ const DATA = [{"country": "Poland", "iso": "PL", "JRC": 872.8, "IPCC": 711.6, "N
     s += `<rect class="efp-rowbg" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}"/>`;
     s += `<text class="efp-ylab" x="${M.l-10}" y="${y+4}" text-anchor="end">${esc(d.country)}</text>`;
     s += `<line class="efp-range" x1="${x(d.min)}" y1="${y}" x2="${x(d.max)}" y2="${y}"/>`;
-    SERIES.forEach(([name,cls,shape])=>{
-      const v = d[name]; if(v==null) return;
-      const cx = x(v);
-      const attrs = `class="efp-mk ${cls}" data-c="${esc(d.country)}" data-s="${name}" data-v="${v}"`;
-      if(shape==='dia'){ const r=6; s += `<rect ${attrs} x="${(cx-r).toFixed(1)}" y="${(y-r).toFixed(1)}" width="${2*r}" height="${2*r}" rx="1.5" transform="rotate(45 ${cx.toFixed(1)} ${y})"/>`; }
-      else { s += `<circle ${attrs} cx="${cx.toFixed(1)}" cy="${y}" r="5.5"/>`; }
+    d.sources.forEach(src=>{
+      const cx = x(src.value);
+      s += `<circle class="efp-mk ${FAMCLS[src.family]}" cx="${cx.toFixed(1)}" cy="${y}" r="5"`
+         + ` data-c="${esc(d.country)}" data-n="${esc(src.name)}" data-f="${src.family}" data-v="${src.value}"/>`;
     });
     s += `</g>`;
   });
   s += `</svg>`;
   wrap.innerHTML = s;
 
-  // ---- tooltip ----
   const tt = document.createElement('div'); tt.className='efp-tt'; tt.hidden=true; document.body.appendChild(tt);
-  const FAM = {NREL:'life-cycle inventory',IPCC:'life-cycle inventory',JRC:'life-cycle inventory',GTAP:'monetary input–output'};
   wrap.addEventListener('pointermove', e=>{
     const m = e.target.closest('.efp-mk');
     if(!m){ tt.hidden=true; return; }
-    tt.innerHTML = `<b>${esc(m.dataset.c)}</b> · ${m.dataset.s}<br><span class="v">${m.dataset.v}</span> gCO₂eq/kWh<br><span style="opacity:.7">${FAM[m.dataset.s]}</span>`;
+    tt.innerHTML = `<b>${esc(m.dataset.c)}</b> · ${esc(m.dataset.n)}<br><span class="v">${m.dataset.v}</span> gCO₂eq/kWh<br><span style="opacity:.7">${FAMLAB[m.dataset.f]}</span>`;
     tt.hidden=false;
-    const pad=14; let lx=e.clientX+pad, ly=e.clientY+pad;
-    const r=tt.getBoundingClientRect();
+    const pad=14; let lx=e.clientX+pad, ly=e.clientY+pad, r=tt.getBoundingClientRect();
     if(lx+r.width>innerWidth-8) lx=e.clientX-r.width-pad;
     if(ly+r.height>innerHeight-8) ly=e.clientY-r.height-pad;
     tt.style.left=lx+'px'; tt.style.top=ly+'px';
   });
   wrap.addEventListener('pointerleave', ()=>{ tt.hidden=true; });
 
-  // ---- table (relief / accessibility) ----
-  let t = `<table class="efp-tab"><thead><tr><th>Country</th><th>NREL</th><th>IPCC</th><th>JRC</th><th>GTAP</th><th>spread</th></tr></thead><tbody>`;
-  DATA.forEach(d=>{ t += `<tr><td>${esc(d.country)}</td><td>${d.NREL}</td><td>${d.IPCC}</td><td>${d.JRC}</td><td>${d.GTAP}</td><td>${(d.max-d.min).toFixed(0)}</td></tr>`; });
+  // table (relief / accessibility)
+  let t = `<table class="efp-tab"><thead><tr><th>Country</th>`;
+  SRC_ORDER.forEach(n=> t += `<th>${esc(n)}</th>`);
+  t += `<th>spread</th></tr></thead><tbody>`;
+  DATA.forEach(d=>{
+    const by = Object.fromEntries(d.sources.map(s=>[s.name, s.value]));
+    t += `<tr><td>${esc(d.country)}</td>`;
+    SRC_ORDER.forEach(n=> t += `<td>${by[n]!=null?by[n]:'—'}</td>`);
+    t += `<td>${(d.max-d.min).toFixed(0)}</td></tr>`;
+  });
   t += `</tbody></table>`;
   tblwrap.innerHTML = t;
 
-  // ---- view toggle ----
   root.querySelectorAll('.efp-toggle button').forEach(b=>{
     b.addEventListener('click', ()=>{
       const v = b.dataset.view;

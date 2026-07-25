@@ -1,10 +1,16 @@
 # Electricity carbon footprint
 
-This repository accompanies the manuscript currently under review at the
-Journal of Industrial Ecology, "Carbon footprint of electricity: a systematic
-methodological and quantitative review". It collects the workflow used to
-calculate and compare electricity carbon footprint indicators across multiple
-input-output databases with a single, reproducible pipeline.
+This repository accompanies the article "Carbon intensity of electricity: a
+systematic methodological and quantitative review", published (open access) in
+the Journal of Industrial Ecology:
+
+> Citterio, C., Golinucci, N., Rinaldi, L. et al. (2026). Carbon intensity of
+> electricity: a systematic methodological and quantitative review. *Journal of
+> Industrial Ecology.* <https://doi.org/10.1007/s44498-026-00148-3>
+
+It collects the workflow used to calculate and compare electricity carbon
+footprint indicators across multiple input-output databases with a single,
+reproducible pipeline.
 
 The implementation is a streamlined rework of the exploratory `review/`
 scripts. A single notebook orchestrates the runs, configuration is kept in

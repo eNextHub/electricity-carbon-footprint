@@ -73,19 +73,29 @@ def _sm2_records():
     return out
 
 
+# nxbase gwp parameter -> chart flow. Footprint = life-cycle (fa, through the
+# model); Intensity = direct (ea, activity-side direct coefficients, biogenic
+# CO2 carried at GWP factor 0 so combustion of biomass reads ~0, IPCC-style).
+_PARAM_FLOW = {"Footprint": "lifecycle", "Intensity": "direct"}
+
+
 def _io_records(api_url, source_short, label):
-    """nxbase IO per-country per-technology life-cycle footprint -> gCO2eq/kWh."""
+    """nxbase IO per-country per-technology emissions -> gCO2eq/kWh, both flows:
+    Footprint -> life-cycle, Intensity -> direct (one gwp call returns both)."""
     df = gwp(api_url, scheme="GHG.AR5.Y100", source=source_short)
     df = df[df["activity"].astype(str).str.startswith("Power production - ")]
     out = []
     for _, r in df.iterrows():
+        flow = _PARAM_FLOW.get(str(r["parameter"]))
+        if not flow:
+            continue
         aggr = ACT_AGGR.get(str(r["activity"]).replace("Power production - ", ""))
         if not aggr:
             continue
         hit = convert_unit(r["unit"], {"mass-equivalent": "gCO2eq", "energy": "kWh"}, _UT)
         if not hit:
             continue
-        out.append({"flow": "lifecycle", "tech": aggr, "source": label,
+        out.append({"flow": flow, "tech": aggr, "source": label,
                     "value": round(float(r["value"]) * hit[0], 1), "clean": aggr in CLEAN, "approx": False})
     return out
 

@@ -33,6 +33,37 @@ Each run exports long-form CSV files, which are then converted from monetary
 units to `g/kWh` using country-year electricity prices and merged with
 additional non-IO sources into a single physical comparison table.
 
+## Data sources & licensing
+
+The pipeline code, documentation, and the figures and datapoints derived by the
+authors are released under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0); see [`LICENSE`](LICENSE).
+
+Redistributed values from third-party sources are limited to the specific
+datapoints shown in the article's figures and remain subject to their upstream
+licenses. No complete third-party database is included in this repository — the
+raw input–output tables must be obtained from their original providers (paths
+are configured in `paths.yml`). IEA emission factors are licensed and are
+therefore excluded entirely.
+
+| Source | Terms as used here |
+| --- | --- |
+| NXSUT 3.0 (eNextGen supply–use model) | CC BY 4.0 |
+| EXIOBASE (monetary IOT; hybrid SUT) | CC BY 4.0 |
+| EMERGING | CC BY 4.0 (Zenodo) |
+| GTAP v11 | CC BY 4.0 — single commodity × 28 regions (as permitted); electricity prices released with the article |
+| EMBER | CC BY 4.0 |
+| eGRID | US EPA, public |
+| NREL / IPCC / JRC | CC BY 4.0 — datapoints from the article's supplementary material |
+| EORA26 | Academic licence — only the article's datapoints |
+| GLORIA | CC BY-NC 3.0 — only the article's datapoints |
+| Ecoinvent v3.4 (via Steubing et al. 2022) | CC BY-NC 4.0 — from the Steubing et al. (2022) supplementary material |
+| Electricity Maps | Proprietary — only the article's datapoints |
+| IEA | Licensed — excluded from this repository |
+
+The input–output engine, MARIO, is open-source (Tahavori et al. 2023,
+<https://doi.org/10.5334/JORS.473>).
+
 ## Repository layout
 
 ```

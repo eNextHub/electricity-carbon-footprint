@@ -1,0 +1,38 @@
+Copyright (c) 2026 Camilla Citterio, Nicolò Golinucci, Lorenzo Rinaldi,
+and Matteo Vincenzo Rocco.
+
+This repository accompanies the open-access article "Carbon intensity of
+electricity: a systematic methodological and quantitative review" (Journal of
+Industrial Ecology, 2026). https://doi.org/10.1007/s44498-026-00148-3
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Except where noted otherwise for third-party data (see below), the contents of
+this repository — the pipeline code, documentation, and the figures and
+datapoints derived by the authors — are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially,
+under the following term:
+  - Attribution — You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any reasonable
+    manner, but not in any way that suggests the licensor endorses you or your
+    use.
+
+To view a copy of this license, visit
+    https://creativecommons.org/licenses/by/4.0/
+The full legal code is available at
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+-------------------------------------------------------------------------------
+Third-party data
+-------------------------------------------------------------------------------
+This repository redistributes only the specific datapoints used in the article's
+figures; no complete third-party database is included. Those datapoints remain
+subject to the licenses of their original providers, and some carry
+non-commercial (NC) terms. IEA emission factors are licensed and are excluded
+entirely. See the "Data sources & licensing" section of README.md for per-source
+attribution and terms.

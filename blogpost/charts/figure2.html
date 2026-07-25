@@ -35,7 +35,7 @@
   .f2-spacer{flex:1 1 20px}
   .f2-fs{font:inherit; font-size:.78rem; color:var(--ink-2); background:transparent; border:1px solid var(--ring); border-radius:8px; padding:5px 11px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
   .f2-fs:hover{background:var(--btn)}
-  .f2-countries{display:flex; align-items:center; gap:8px; margin:0 0 12px}
+  .f2-countries{display:none}
   .f2-clab{font-size:.66rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
   .f2-cdrop{position:relative; display:inline-block}
   .f2-cdrop-btn{font:inherit; font-size:.78rem; color:var(--ink); background:transparent; border:1px solid var(--ring); border-radius:8px; padding:5px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; min-width:148px}
@@ -100,7 +100,7 @@
   <h3>Carbon footprint and intensity of electricity, by country and data source</h3>
   <p class="sub">Live from nxbase — each marker is one data source's estimate
     for a country; <b class="mono">colour = natively monetary</b> (converted to a physical basis via electricity prices) vs
-    <b class="phys">natively physical</b>, shape = source. Filter by scope, year, methodology and country.
+    <b class="phys">natively physical</b>, shape = source. Filter by scope, year and methodology.
     The spread across markers is the methodological uncertainty.</p>
 
   <div class="f2-ctrl">
@@ -155,7 +155,7 @@ const F2 = {"records": [{"country": "Austria", "iso": "AT", "source": "GTAP", "t
   const DEFAULT_C = ["Italy","Spain","France","Germany","United States"];
   const ALL_C = [...new Set(F2.records.map(r=>r.country))].sort();
   const ISOOF = {}; F2.records.forEach(r=> ISOOF[r.country]=r.iso);
-  const keyC = () => new Set(DEFAULT_C.filter(c=>ALL_C.includes(c)));
+  const keyC = () => new Set(ALL_C);
 
   // Marker shape per source (hollow) — matched to Citterio et al. (JIE 2026) Fig. 2:
   // GTAP ✕, EXIO ixi ▷, EXIO pxp ◁, EMERGING ✚, EORA ◇, GLORIA ▽, EMBER ✶,

@@ -49,8 +49,10 @@ ACT_AGGR = {
     "Coal": "Coal", "Natural gas": "Natural Gas", "Hydro": "Hydro", "Nuclear": "Nuclear",
     "Solar": "Solar", "Solar photovoltaic": "Solar", "Solar thermal": "Solar", "Wind": "Wind",
     "Biomass and waste": "Biomass and waste", "Geothermal": "Geothermal", "Oil products": "Oil",
-    "Other renewables": "Nec", "Not classified": "Nec",
+    "Other renewables": "Geothermal", "Not classified": "Oil",
 }
+# "Nec" (not elsewhere classified, thermal catch-all) is folded into Oil.
+AGGR_REMAP = {"Nec": "Oil"}
 
 
 def _sm2_records():
@@ -65,8 +67,9 @@ def _sm2_records():
             if val is None or aggr is None or src not in SM2_SOURCES:
                 continue
             v = float(val) * (1000.0 if r[idx["Unit"]] == "kg/kWh" else 1.0)
-            out.append({"flow": flow, "tech": str(aggr).strip(), "source": SM2_SOURCES[src],
-                        "value": round(v, 2), "clean": str(aggr).strip() in CLEAN, "approx": False})
+            aggr = AGGR_REMAP.get(str(aggr).strip(), str(aggr).strip())
+            out.append({"flow": flow, "tech": aggr, "source": SM2_SOURCES[src],
+                        "value": round(v, 2), "clean": aggr in CLEAN, "approx": False})
     return out
 
 

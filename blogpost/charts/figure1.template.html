@@ -99,6 +99,11 @@
       <button data-clean="all" role="button" aria-pressed="true">All</button>
       <button data-clean="clean" role="button" aria-pressed="false">Low-carbon only</button>
     </div>
+    <div class="f1-seg" id="f1-mode" role="group" aria-label="Display mode">
+      <span class="lab">Style</span>
+      <button data-mode="box" role="button" aria-pressed="true">Boxplots</button>
+      <button data-mode="points" role="button" aria-pressed="false">Datapoints</button>
+    </div>
     <div class="f1-spacer"></div>
     <div class="f1-seg" id="f1-view" role="tablist">
       <button data-view="chart" class="on" role="tab" aria-selected="true">Chart</button>
@@ -136,7 +141,7 @@ const F1 = __DATA__;
   const tblwrap = root.querySelector('#f1-tablewrap');
   const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const srcsEl = root.querySelector('#f1-srcs');
-  const state = {flow:"lifecycle", clean:"all", view:"chart", srcHidden:new Set()};
+  const state = {flow:"lifecycle", clean:"all", view:"chart", mode:"box", srcHidden:new Set()};
   const NXBASE_SRC = new Set(["nxsut 3.0","EX3h"]);
   const CAP = {direct:{all:1600, clean:120}, lifecycle:{all:2500, clean:320}};
 
@@ -177,6 +182,7 @@ const F1 = __DATA__;
   function render(){
     root.querySelectorAll('#f1-flow button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.flow===state.flow));
     root.querySelectorAll('#f1-clean button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.clean===state.clean));
+    root.querySelectorAll('#f1-mode button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.mode===state.mode));
     renderSrcs();
     const rows=viewRows();
     if(!rows.length){ wrap.innerHTML=`<p class="f1-note">No data — enable a source or change the view.</p>`; renderTable(rows); return; }
@@ -201,17 +207,20 @@ const F1 = __DATA__;
       const y=yc(i), cls=o.clean?'lowc':'foss', st=o.st;
       s+=`<g class="f1-row"><rect class="f1-rowbg" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}"/>`;
       s+=`<text class="f1-ylab" x="${M.l-10}" y="${y+4}" text-anchor="end">${esc(o.tech)}</text>`;
-      // whisker
-      s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y}" x2="${x(st.whi)}" y2="${y}"/>`;
-      s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y-bh*0.32}" x2="${x(st.wlo)}" y2="${y+bh*0.32}"/>`;
-      s+=`<line class="f1-wk ${cls}" x1="${x(st.whi)}" y1="${y-bh*0.32}" x2="${x(st.whi)}" y2="${y+bh*0.32}"/>`;
-      // box
-      s+=`<rect class="f1-box ${cls}" x="${x(st.q1)}" y="${y-bh/2}" width="${Math.max(0.5,x(st.q3)-x(st.q1))}" height="${bh}" rx="1.5"/>`;
-      // mean (dashed) + median (solid)
-      s+=`<line class="f1-mean ${cls}" x1="${x(st.mean)}" y1="${y-bh/2}" x2="${x(st.mean)}" y2="${y+bh/2}"/>`;
-      s+=`<line class="f1-med ${cls}" x1="${x(st.med)}" y1="${y-bh/2-1}" x2="${x(st.med)}" y2="${y+bh/2+1}"/>`;
-      // outliers (clamped to axis)
-      st.out.forEach(v=>{ s+=`<circle class="f1-out ${cls}" cx="${x(v).toFixed(1)}" cy="${y}" r="2.6"/>`; });
+      if(state.mode==='points'){
+        const jit=rowH*0.34, rnd=k=>(((k*2654435761)>>>0)/4294967296);
+        o.vals.forEach((v,k)=>{ const dy=(rnd(k)*2-1)*jit;
+          s+=`<circle class="f1-out ${cls}" cx="${x(v).toFixed(1)}" cy="${(y+dy).toFixed(1)}" r="1.9"/>`; });
+        s+=`<line class="f1-med ${cls}" x1="${x(st.med)}" y1="${y-bh/2-1}" x2="${x(st.med)}" y2="${y+bh/2+1}"/>`;
+      } else {
+        s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y}" x2="${x(st.whi)}" y2="${y}"/>`;
+        s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y-bh*0.32}" x2="${x(st.wlo)}" y2="${y+bh*0.32}"/>`;
+        s+=`<line class="f1-wk ${cls}" x1="${x(st.whi)}" y1="${y-bh*0.32}" x2="${x(st.whi)}" y2="${y+bh*0.32}"/>`;
+        s+=`<rect class="f1-box ${cls}" x="${x(st.q1)}" y="${y-bh/2}" width="${Math.max(0.5,x(st.q3)-x(st.q1))}" height="${bh}" rx="1.5"/>`;
+        s+=`<line class="f1-mean ${cls}" x1="${x(st.mean)}" y1="${y-bh/2}" x2="${x(st.mean)}" y2="${y+bh/2}"/>`;
+        s+=`<line class="f1-med ${cls}" x1="${x(st.med)}" y1="${y-bh/2-1}" x2="${x(st.med)}" y2="${y+bh/2+1}"/>`;
+        st.out.forEach(v=>{ s+=`<circle class="f1-out ${cls}" cx="${x(v).toFixed(1)}" cy="${y}" r="2.6"/>`; });
+      }
       // hover hit
       s+=`<rect class="f1-hit" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}" data-t="${esc(o.tech)}" data-n="${st.n}" data-med="${st.med.toFixed(1)}" data-q1="${st.q1.toFixed(1)}" data-q3="${st.q3.toFixed(1)}" data-mean="${st.mean.toFixed(1)}" data-lo="${st.min.toFixed(1)}" data-hi="${st.max.toFixed(1)}"/>`;
       s+=`</g>`;
@@ -244,6 +253,7 @@ const F1 = __DATA__;
 
   root.querySelectorAll('#f1-flow button').forEach(b=> b.addEventListener('click', ()=>{ state.flow=b.dataset.flow; render(); }));
   root.querySelectorAll('#f1-clean button').forEach(b=> b.addEventListener('click', ()=>{ state.clean=b.dataset.clean; render(); }));
+  root.querySelectorAll('#f1-mode button').forEach(b=> b.addEventListener('click', ()=>{ state.mode=b.dataset.mode; render(); }));
   srcsEl.addEventListener('click', e=>{ const b=e.target.closest('.f1-src'); if(!b) return; const s=b.dataset.src; if(state.srcHidden.has(s)) state.srcHidden.delete(s); else state.srcHidden.add(s); render(); });
   root.querySelectorAll('#f1-view button').forEach(b=> b.addEventListener('click', ()=>{
     state.view=b.dataset.view;

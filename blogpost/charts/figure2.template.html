@@ -35,6 +35,10 @@
   .f2-spacer{flex:1 1 20px}
   .f2-legend{display:flex; flex-wrap:wrap; gap:5px 13px; align-items:center; margin:2px 0 10px}
   .f2-leg{display:inline-flex; align-items:center; gap:6px; font-size:.76rem; color:var(--ink-2)}
+  .f2-leg.src{cursor:pointer; user-select:none; border-radius:5px; padding:1px 4px; margin:-1px -4px}
+  .f2-leg.src:hover{background:color-mix(in srgb, var(--ink) 7%, transparent)}
+  .f2-leg.src:focus-visible{outline:2px solid var(--phys); outline-offset:1px}
+  .f2-leg.off{opacity:.4} .f2-leg.off .lg-nm{text-decoration:line-through}
   .f2-leg svg{overflow:visible; flex:0 0 auto}
   .f2-typehead{font-size:.7rem; letter-spacing:.03em; text-transform:uppercase; font-weight:600; margin-right:1px}
   .f2-typehead.mono{color:var(--mono)} .f2-typehead.phys{color:var(--phys)}
@@ -113,7 +117,7 @@ const F2 = __DATA__;
     "JRC":"circle", "Egrid":"square"
   };
   const TYPECLS = {Monetary:"mono", Physical:"phys"};
-  const state = {flow:"lifecycle", year:2017, view:"chart"};
+  const state = {flow:"lifecycle", year:2017, view:"chart", hidden:new Set()};
 
   function marker(shape, cx, cy, r, cls){
     const p = (pts)=>`<polygon class="f2-mk ${cls}" points="${pts.map(a=>a.map(n=>n.toFixed(1)).join(',')).join(' ')}"/>`;
@@ -161,7 +165,8 @@ const F2 = __DATA__;
       const ss = present.filter(s=>meta[s]===tp);
       if(!ss.length) return;
       lg += `<span class="f2-typehead ${TYPECLS[tp]}">${tp==='Monetary'?'Monetary (IO)':'Physical (LCA / measured)'}</span>`;
-      ss.forEach(s=>{ lg += `<span class="f2-leg"><svg width="16" height="16" viewBox="0 0 16 16">${marker(SHAPE[s]||'circle',8,8,5,TYPECLS[tp])}</svg>${esc(s)}</span>`; });
+      ss.forEach(s=>{ const off=state.hidden.has(s);
+        lg += `<span class="f2-leg src${off?' off':''}" data-src="${esc(s)}" role="button" tabindex="0" aria-pressed="${!off}" title="Click to show/hide"><svg width="16" height="16" viewBox="0 0 16 16">${marker(SHAPE[s]||'circle',8,8,5,TYPECLS[tp])}</svg><span class="lg-nm">${esc(s)}</span></span>`; });
     });
     legendEl.innerHTML = lg;
 
@@ -169,7 +174,9 @@ const F2 = __DATA__;
 
     const M={t:12,r:16,b:40,l:104}, rowH=Math.max(18, Math.min(26, Math.floor(560/rows.length))), W=820;
     const H=M.t+rows.length*rowH+M.b;
-    const vmax=Math.max(...rows.flatMap(o=>o.pts.map(p=>p.value)));
+    const vis=p=>!state.hidden.has(p.source);
+    const vispts=rows.flatMap(o=>o.pts.filter(vis));
+    const vmax=(vispts.length?vispts:rows.flatMap(o=>o.pts)).reduce((m,p)=>Math.max(m,p.value),0);
     const xmax=Math.max(200, Math.ceil(vmax/200)*200);
     const x=v=> M.l+(v/xmax)*(W-M.l-M.r);
     const yc=i=> M.t+i*rowH+rowH/2;
@@ -186,7 +193,7 @@ const F2 = __DATA__;
       const y=yc(i);
       s+=`<g class="f2-row"><rect class="f2-rowbg" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}"/>`;
       s+=`<text class="f2-ylab" x="${M.l-10}" y="${y+4}" text-anchor="end">${esc(o.country)}</text>`;
-      o.pts.forEach(pt=>{
+      o.pts.filter(vis).forEach(pt=>{
         const cx=x(pt.value), cls=TYPECLS[pt.type];
         s+=marker(SHAPE[pt.source]||'circle', cx, y, r, cls);
         s+=`<circle class="f2-hit" cx="${cx.toFixed(1)}" cy="${y}" r="9" data-c="${esc(pt.country)}" data-s="${esc(pt.source)}" data-t="${pt.type}" data-v="${pt.value}"/>`;
@@ -236,6 +243,16 @@ const F2 = __DATA__;
     root.querySelectorAll('#f2-view button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); });
     wrap.hidden=state.view!=='chart'; tblwrap.hidden=state.view!=='table';
   }));
+
+  function toggleSrc(el){
+    const src=el && el.dataset.src; if(!src) return;
+    if(state.hidden.has(src)) state.hidden.delete(src); else state.hidden.add(src);
+    render();
+  }
+  legendEl.addEventListener('click', e=> toggleSrc(e.target.closest('.f2-leg.src')));
+  legendEl.addEventListener('keydown', e=>{
+    if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleSrc(e.target.closest('.f2-leg.src')); }
+  });
 
   render();
 })();

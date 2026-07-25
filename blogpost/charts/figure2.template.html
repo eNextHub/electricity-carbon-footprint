@@ -8,7 +8,7 @@
     --btn:#f0efec;
     background:var(--surface-1); color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-    max-width:860px; margin:0 auto; padding:20px 20px 14px;
+    max-width:1100px; margin:0 auto; padding:22px 22px 16px;
     border:1px solid var(--ring); border-radius:12px;
   }
   @media (prefers-color-scheme:dark){ :root:where(:not([data-theme="light"])) .fig2{
@@ -35,6 +35,28 @@
   .f2-spacer{flex:1 1 20px}
   .f2-fs{font:inherit; font-size:.78rem; color:var(--ink-2); background:transparent; border:1px solid var(--ring); border-radius:8px; padding:5px 11px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
   .f2-fs:hover{background:var(--btn)}
+  .f2-countries{display:flex; align-items:center; gap:8px; margin:0 0 12px}
+  .f2-clab{font-size:.66rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
+  .f2-cdrop{position:relative; display:inline-block}
+  .f2-cdrop-btn{font:inherit; font-size:.78rem; color:var(--ink); background:transparent; border:1px solid var(--ring); border-radius:8px; padding:5px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; min-width:148px}
+  .f2-cdrop-btn:hover{background:var(--btn)}
+  .f2-cdrop-btn .cval{color:var(--ink-2); flex:1; text-align:left}
+  .f2-cdrop-btn .ccar{transition:transform .15s} .f2-cdrop-btn[aria-expanded="true"] .ccar{transform:rotate(180deg)}
+  .f2-cdrop-panel{position:absolute; top:calc(100% + 6px); left:0; z-index:25; width:252px; max-height:332px; display:flex; flex-direction:column;
+    background:var(--surface-1); border:1px solid var(--ring); border-radius:10px; box-shadow:0 8px 26px rgba(0,0,0,.22); padding:8px}
+  .f2-cdrop-actions{display:flex; gap:6px; margin-bottom:7px}
+  .f2-cdrop-actions button{flex:1; font:inherit; font-size:.72rem; color:var(--ink-2); background:transparent; border:1px solid var(--ring); border-radius:7px; padding:4px 8px; cursor:pointer}
+  .f2-cdrop-actions button:hover{background:var(--btn)}
+  .f2-cdrop-actions button.on{background:var(--ink); color:var(--surface-1); border-color:var(--ink)}
+  .f2-cdrop-list{overflow-y:auto; display:flex; flex-direction:column; gap:1px}
+  .f2-copt{display:flex; align-items:center; gap:9px; padding:5px 7px; border-radius:6px; cursor:pointer; font-size:.8rem; color:var(--ink)}
+  .f2-copt:hover{background:var(--btn)}
+  .f2-copt .box{flex:0 0 auto; width:15px; height:15px; border:1.5px solid var(--axis); border-radius:4px; display:inline-flex; align-items:center; justify-content:center}
+  .f2-copt[aria-checked="true"] .box{background:var(--phys); border-color:var(--phys)}
+  .f2-copt .box svg{opacity:0} .f2-copt[aria-checked="true"] .box svg{opacity:1}
+  .f2-copt .iso{color:var(--muted); font-variant-numeric:tabular-nums; font-size:.72rem; margin-left:auto; letter-spacing:.03em}
+  .f2-copt.dim{opacity:.5}
+  .f2-cdrop-btn:focus-visible, .f2-copt:focus-visible, .f2-cdrop-actions button:focus-visible{outline:2px solid var(--phys); outline-offset:1px}
   .f2-legend{display:flex; flex-direction:column; gap:4px; align-items:flex-start; margin:2px 0 10px}
   .f2-leg-row{display:flex; flex-wrap:wrap; gap:5px 13px; align-items:center}
   .f2-leg{display:inline-flex; align-items:center; gap:6px; font-size:.76rem; color:var(--ink-2)}
@@ -76,9 +98,9 @@
 
 <div class="fig2" data-palette="#eb6834,#2a78d6">
   <h3>Carbon footprint and intensity of electricity, by country and data source</h3>
-  <p class="sub">Reproducing Figure 2 of Citterio et al. (JIE 2026), live from nxbase. Each marker is one data source's estimate
-    for a country; <b class="mono">colour = monetary</b> (economic input–output) vs <b class="phys">physical</b> (life-cycle
-    inventory / measured), shape = source. Switch between <b>direct</b> and <b>life-cycle</b> emissions and between years.
+  <p class="sub">Reproducing Figure 2 of Citterio et al. (2026), live from nxbase. Each marker is one data source's estimate
+    for a country; <b class="mono">colour = natively monetary</b> (converted to a physical basis via electricity prices) vs
+    <b class="phys">natively physical</b>, shape = source. Filter by scope, year, methodology and country.
     The spread across markers is the methodological uncertainty.</p>
 
   <div class="f2-ctrl">
@@ -92,6 +114,12 @@
       <button data-year="2017" role="button" aria-pressed="true">2017</button>
       <button data-year="2023" role="button" aria-pressed="false">2023</button>
     </div>
+    <div class="f2-seg" id="f2-method" role="group" aria-label="Methodology">
+      <span class="lab">Method</span>
+      <button data-method="IO" role="button" aria-pressed="true">IO</button>
+      <button data-method="LCA" role="button" aria-pressed="true">LCA</button>
+      <button data-method="other" role="button" aria-pressed="true">Other</button>
+    </div>
     <div class="f2-spacer"></div>
     <div class="f2-seg" id="f2-view" role="tablist">
       <button data-view="chart" class="on" role="tab" aria-selected="true">Chart</button>
@@ -103,14 +131,14 @@
     </button>
   </div>
 
+  <div class="f2-countries" id="f2-countries"></div>
   <div class="f2-legend" id="f2-legend"></div>
   <div class="f2-wrap" id="f2-wrap"></div>
   <div class="f2-tablewrap" id="f2-tablewrap" hidden></div>
-  <p class="foot">All series are served through eNextGen <b>nxbase</b> (open tier, anonymous query), in gCO₂eq/kWh.
-    EMBER (measured grid intensities) and <b>nxsut 3.0</b> (eNextGen's open supply–use model) are native nxbase datasets;
-    the per-country figures for GTAP, EXIOBASE, Eora, GLORIA, EMERGING, NREL, IPCC, JRC and Electricity Maps are taken
-    directly from the article's supplementary material — <a href="https://doi.org/10.1007/s44498-026-00148-3">Citterio et al.
-    (2026), <i>Journal of Industrial Ecology</i></a> — and republished in nxbase under its CC&nbsp;BY&nbsp;4.0 licence.</p>
+  <p class="foot"><sup>*</sup>&nbsp;Natively monetary factors are converted to a physical basis (gCO₂eq/kWh) using
+    country-level electricity prices. Served through eNextGen <b>nxbase</b> (open tier, anonymous query). For Eora, GLORIA
+    and Electricity&nbsp;Maps, only the datapoints shown in the article are held in nxbase. Source: Citterio et al. (2026),
+    <a href="https://doi.org/10.1007/s44498-026-00148-3">doi:10.1007/s44498-026-00148-3</a>.</p>
 </div>
 
 <script>
@@ -120,7 +148,14 @@ const F2 = __DATA__;
   const wrap = root.querySelector('#f2-wrap');
   const tblwrap = root.querySelector('#f2-tablewrap');
   const legendEl = root.querySelector('#f2-legend');
+  const countriesEl = root.querySelector('#f2-countries');
   const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+  // Country filter: default to a few key markets; "All countries" shows every one.
+  const DEFAULT_C = ["Italy","Spain","France","Germany","United States"];
+  const ALL_C = [...new Set(F2.records.map(r=>r.country))].sort();
+  const ISOOF = {}; F2.records.forEach(r=> ISOOF[r.country]=r.iso);
+  const keyC = () => new Set(DEFAULT_C.filter(c=>ALL_C.includes(c)));
 
   // Marker shape per source (hollow) — matched to Citterio et al. (JIE 2026) Fig. 2:
   // GTAP ✕, EXIO ixi ▷, EXIO pxp ◁, EMERGING ✚, EORA ◇, GLORIA ▽, EMBER ✶,
@@ -132,7 +167,22 @@ const F2 = __DATA__;
     "JRC":"circle", "EMAPS":"square", "Egrid":"octagon", "nxsut 3.0":"triU"
   };
   const TYPECLS = {Monetary:"mono", Physical:"phys"};
-  const state = {flow:"lifecycle", year:2017, view:"chart", hidden:new Set()};
+
+  // Methodology layer (orthogonal to the native monetary/physical colour):
+  // IO = input–output / supply–use, LCA = life-cycle inventory, other = measured/agency.
+  const METHOD = {
+    "GTAP":"IO", "EXIOBASE ixi":"IO", "EXIOBASE pxp":"IO", "EMERGING":"IO",
+    "EORA":"IO", "GLORIA":"IO", "nxsut 3.0":"IO",
+    "NREL":"LCA", "IPCC":"LCA", "JRC":"LCA",
+    "EMBER":"other", "Egrid":"other", "EMAPS":"other"
+  };
+  const METHODS = ["IO","LCA","other"];
+  const DISPLAY = {"nxsut 3.0":"NXSUT 3.0"};      // display label overrides
+  const disp = s => DISPLAY[s] || s;
+  const methodOn = src => state.methods.has(METHOD[src] || "other");
+
+  const state = {flow:"lifecycle", year:2017, view:"chart", hidden:new Set(),
+    countries:keyC(), methods:new Set(METHODS)};
 
   function marker(shape, cx, cy, r, cls){
     const p = (pts)=>`<polygon class="f2-mk ${cls}" points="${pts.map(a=>a.map(n=>n.toFixed(1)).join(',')).join(' ')}"/>`;
@@ -158,7 +208,7 @@ const F2 = __DATA__;
   function median(a){ const s=[...a].sort((x,y)=>x-y); const n=s.length; return n? (n%2? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2) : 0; }
 
   function viewData(){
-    const recs = F2.records.filter(r=>r.flow===state.flow && r.year===state.year);
+    const recs = F2.records.filter(r=>r.flow===state.flow && r.year===state.year && state.countries.has(r.country) && methodOn(r.source));
     const byC = {};
     recs.forEach(r=>{ (byC[r.country] ||= {country:r.country, iso:r.iso, pts:[]}).pts.push(r); });
     const rows = Object.values(byC);
@@ -167,29 +217,61 @@ const F2 = __DATA__;
     return rows;
   }
 
+  function buildCountryDropdown(){                    // built once; options updated in place
+    let opts = '';
+    ALL_C.forEach(c=>{ opts += `<div class="f2-copt" role="menuitemcheckbox" tabindex="0" data-c="${esc(c)}" aria-checked="false"><span class="box"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4l2.4 2.4 4.6-5.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">${esc(c)}</span><span class="iso">${esc(ISOOF[c]||'')}</span></div>`; });
+    countriesEl.innerHTML = `<span class="f2-clab">Countries</span>`
+      + `<div class="f2-cdrop" id="f2-cdrop">`
+      + `<button class="f2-cdrop-btn" id="f2-cdrop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="cval">5 countries</span><svg class="ccar" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+      + `<div class="f2-cdrop-panel" id="f2-cdrop-panel" role="menu" hidden><div class="f2-cdrop-actions"><button type="button" data-cset="all">All countries</button><button type="button" data-cset="key">Key markets</button></div><div class="f2-cdrop-list">${opts}</div></div>`
+      + `</div>`;
+  }
+
+  function updateCountryUI(){                         // reflect state.countries + which are in-view
+    const inView = new Set(F2.records.filter(r=>r.flow===state.flow && r.year===state.year && methodOn(r.source)).map(r=>r.country));
+    const allOn = ALL_C.length && ALL_C.every(c=>state.countries.has(c));
+    countriesEl.querySelectorAll('.f2-copt').forEach(o=>{
+      o.setAttribute('aria-checked', state.countries.has(o.dataset.c));
+      o.classList.toggle('dim', !inView.has(o.dataset.c));
+    });
+    const allBtn=countriesEl.querySelector('[data-cset="all"]'); if(allBtn) allBtn.classList.toggle('on', allOn);
+    const val=countriesEl.querySelector('.cval');
+    if(val){ const n=state.countries.size;
+      val.textContent = allOn ? 'All countries' : (n===0 ? 'None selected' : n+(n===1?' country':' countries')); }
+  }
+  function toggleCountry(c){ if(state.countries.has(c)) state.countries.delete(c); else state.countries.add(c); render(); }
+
   function render(){
     // buttons state
     root.querySelectorAll('#f2-flow button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.flow===state.flow));
     root.querySelectorAll('#f2-year button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.year)===String(state.year)));
+    root.querySelectorAll('#f2-method button').forEach(b=> b.setAttribute('aria-pressed', state.methods.has(b.dataset.method)));
+    updateCountryUI();
 
     const rows = viewData();
-    // legend for sources present in this view
-    const present = [...new Set(F2.records.filter(r=>r.flow===state.flow && r.year===state.year).map(r=>r.source))];
+    // legend for sources present in this view (respecting the methodology filter)
+    const present = [...new Set(F2.records.filter(r=>r.flow===state.flow && r.year===state.year && methodOn(r.source)).map(r=>r.source))];
     const meta = Object.fromEntries(F2.sources.map(s=>[s.label, s.type]));
+    const HEAD = {Monetary:'Natively monetary emission factors<sup>*</sup>', Physical:'Natively physical emission factors'};
     let lg = '';
     ['Monetary','Physical'].forEach(tp=>{
       const ss = present.filter(s=>meta[s]===tp);
       if(!ss.length) return;
-      let row = `<span class="f2-typehead ${TYPECLS[tp]}">${tp==='Monetary'?'Monetary (IO)':'Physical (LCA / measured)'}</span>`;
+      let row = `<span class="f2-typehead ${TYPECLS[tp]}">${HEAD[tp]}</span>`;
       ss.forEach(s=>{ const off=state.hidden.has(s);
-        row += `<span class="f2-leg src${off?' off':''}" data-src="${esc(s)}" role="button" tabindex="0" aria-pressed="${!off}" title="Click to show/hide · double-click to isolate"><svg width="16" height="16" viewBox="0 0 16 16">${marker(SHAPE[s]||'circle',8,8,5,TYPECLS[tp])}</svg><span class="lg-nm">${esc(s)}</span></span>`; });
+        row += `<span class="f2-leg src${off?' off':''}" data-src="${esc(s)}" role="button" tabindex="0" aria-pressed="${!off}" title="Click to show/hide · double-click to isolate"><svg width="16" height="16" viewBox="0 0 16 16">${marker(SHAPE[s]||'circle',8,8,5,TYPECLS[tp])}</svg><span class="lg-nm">${esc(disp(s))}</span></span>`; });
       lg += `<div class="f2-leg-row">${row}</div>`;
     });
     legendEl.innerHTML = lg;
 
-    if(!rows.length){ wrap.innerHTML = `<p class="f2-note">No open data yet for this view — it fills in as sources are ingested.</p>`; renderTable(rows); return; }
+    if(!rows.length){
+      const msg = state.countries.size===0 ? 'Select at least one country to plot.'
+        : state.methods.size===0 ? 'Select at least one methodology.'
+        : 'No open data for this selection — try another year, scope, methodology, or add countries.';
+      wrap.innerHTML = `<p class="f2-note">${msg}</p>`; renderTable(rows); return;
+    }
 
-    const M={t:12,r:16,b:40,l:104}, rowH=Math.max(18, Math.min(26, Math.floor(560/rows.length))), W=820;
+    const M={t:14,r:18,b:44,l:112}, rowH=Math.max(24, Math.min(38, Math.floor(760/rows.length))), W=820;
     const H=M.t+rows.length*rowH+M.b;
     const vis=p=>!state.hidden.has(p.source);
     const vispts=rows.flatMap(o=>o.pts.filter(vis));
@@ -197,7 +279,7 @@ const F2 = __DATA__;
     const xmax=Math.max(200, Math.ceil(vmax/200)*200);
     const x=v=> M.l+(v/xmax)*(W-M.l-M.r);
     const yc=i=> M.t+i*rowH+rowH/2;
-    const r=Math.max(3.5, Math.min(5, rowH*0.22));
+    const r=Math.max(4.5, Math.min(7, rowH*0.26));
 
     let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(state.flow)} electricity emissions by country, ${state.year}">`;
     s+=`<g class="f2-grid">`;
@@ -213,7 +295,7 @@ const F2 = __DATA__;
       o.pts.filter(vis).forEach(pt=>{
         const cx=x(pt.value), cls=TYPECLS[pt.type];
         s+=marker(SHAPE[pt.source]||'circle', cx, y, r, cls);
-        s+=`<circle class="f2-hit" cx="${cx.toFixed(1)}" cy="${y}" r="9" data-c="${esc(pt.country)}" data-s="${esc(pt.source)}" data-t="${pt.type}" data-v="${pt.value}"/>`;
+        s+=`<circle class="f2-hit" cx="${cx.toFixed(1)}" cy="${y}" r="11" data-c="${esc(pt.country)}" data-s="${esc(pt.source)}" data-t="${pt.type}" data-v="${pt.value}"/>`;
       });
       s+=`</g>`;
     });
@@ -223,10 +305,10 @@ const F2 = __DATA__;
   }
 
   function renderTable(rows){
-    const present=[...new Set(F2.records.filter(r=>r.flow===state.flow && r.year===state.year).map(r=>r.source))];
+    const present=[...new Set(F2.records.filter(r=>r.flow===state.flow && r.year===state.year && methodOn(r.source)).map(r=>r.source))];
     const order=Object.keys(SHAPE).filter(s=>present.includes(s));
     let t=`<table class="f2-tab"><thead><tr><th>Country</th>`;
-    order.forEach(s=> t+=`<th>${esc(s)}</th>`);
+    order.forEach(s=> t+=`<th>${esc(disp(s))}</th>`);
     t+=`</tr></thead><tbody>`;
     rows.forEach(o=>{
       const by=Object.fromEntries(o.pts.map(p=>[p.source,p.value]));
@@ -243,8 +325,8 @@ const F2 = __DATA__;
   wrap.addEventListener('pointermove', e=>{
     const h=e.target.closest('.f2-hit');
     if(!h){ tt.hidden=true; return; }
-    const tlab=h.dataset.t==='Monetary'?'monetary (input–output)':'physical (LCA / measured)';
-    tt.innerHTML=`<b>${esc(h.dataset.s)}</b><br>${esc(h.dataset.c)}<br><span class="v">${h.dataset.v}</span> gCO₂eq/kWh<br><span style="opacity:.72">${tlab}</span>`;
+    const tlab=h.dataset.t==='Monetary'?'natively monetary · '+(METHOD[h.dataset.s]||'other')+' (converted via prices)':'natively physical · '+(METHOD[h.dataset.s]||'other');
+    tt.innerHTML=`<b>${esc(disp(h.dataset.s))}</b><br>${esc(h.dataset.c)}<br><span class="v">${h.dataset.v}</span> gCO₂eq/kWh<br><span style="opacity:.72">${tlab}</span>`;
     tt.hidden=false;
     const pad=14; let lx=e.clientX+pad, ly=e.clientY+pad, bb=tt.getBoundingClientRect();
     if(lx+bb.width>innerWidth-8) lx=e.clientX-bb.width-pad;
@@ -255,6 +337,11 @@ const F2 = __DATA__;
 
   root.querySelectorAll('#f2-flow button').forEach(b=> b.addEventListener('click', ()=>{ state.flow=b.dataset.flow; render(); }));
   root.querySelectorAll('#f2-year button').forEach(b=> b.addEventListener('click', ()=>{ state.year=+b.dataset.year; render(); }));
+  root.querySelectorAll('#f2-method button').forEach(b=> b.addEventListener('click', ()=>{
+    const m=b.dataset.method;
+    if(state.methods.has(m)) state.methods.delete(m); else state.methods.add(m);
+    render();
+  }));
   root.querySelectorAll('#f2-view button').forEach(b=> b.addEventListener('click', ()=>{
     state.view=b.dataset.view;
     root.querySelectorAll('#f2-view button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); });
@@ -301,6 +388,21 @@ const F2 = __DATA__;
     else if(e.key==='i' || e.key==='I'){ e.preventDefault(); isolateSrc(el); }
   });
 
+  function openDrop(open){ const b=root.querySelector('#f2-cdrop-btn'), p=root.querySelector('#f2-cdrop-panel'); if(!b||!p) return; p.hidden=!open; b.setAttribute('aria-expanded', String(open)); }
+  countriesEl.addEventListener('click', e=>{
+    if(e.target.closest('#f2-cdrop-btn')){ openDrop(root.querySelector('#f2-cdrop-panel').hidden); return; }
+    const setBtn=e.target.closest('.f2-cdrop-actions button');
+    if(setBtn){ state.countries = setBtn.dataset.cset==='all' ? new Set(ALL_C) : keyC(); render(); return; }
+    const opt=e.target.closest('.f2-copt'); if(opt) toggleCountry(opt.dataset.c);
+  });
+  countriesEl.addEventListener('keydown', e=>{
+    const opt=e.target.closest('.f2-copt');
+    if(opt && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); toggleCountry(opt.dataset.c); }
+  });
+  document.addEventListener('click', e=>{ if(!e.target.closest('#f2-cdrop')) openDrop(false); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') openDrop(false); });
+
+  buildCountryDropdown();
   render();
 })();
 </script>

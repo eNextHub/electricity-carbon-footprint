@@ -5171,6 +5171,231 @@
       "iso": "AT",
       "source": "EMERGING",
       "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 67.2
+    },
+    {
+      "country": "Belgium",
+      "iso": "BE",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 81.1
+    },
+    {
+      "country": "Bulgaria",
+      "iso": "BG",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 758.2
+    },
+    {
+      "country": "Croatia",
+      "iso": "HR",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 117.6
+    },
+    {
+      "country": "Czechia",
+      "iso": "CZ",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 247.9
+    },
+    {
+      "country": "Denmark",
+      "iso": "DK",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 71.3
+    },
+    {
+      "country": "Estonia",
+      "iso": "EE",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 755.1
+    },
+    {
+      "country": "Finland",
+      "iso": "FI",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 154.1
+    },
+    {
+      "country": "France",
+      "iso": "FR",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 59.8
+    },
+    {
+      "country": "Germany",
+      "iso": "DE",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 398.3
+    },
+    {
+      "country": "Greece",
+      "iso": "GR",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 420.8
+    },
+    {
+      "country": "Hungary",
+      "iso": "HU",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 124.6
+    },
+    {
+      "country": "Ireland",
+      "iso": "IE",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 271.6
+    },
+    {
+      "country": "Italy",
+      "iso": "IT",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 149.0
+    },
+    {
+      "country": "Latvia",
+      "iso": "LV",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 83.3
+    },
+    {
+      "country": "Lithuania",
+      "iso": "LT",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 30.8
+    },
+    {
+      "country": "Netherlands",
+      "iso": "NL",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 333.6
+    },
+    {
+      "country": "Poland",
+      "iso": "PL",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 434.0
+    },
+    {
+      "country": "Portugal",
+      "iso": "PT",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 462.8
+    },
+    {
+      "country": "Romania",
+      "iso": "RO",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 239.6
+    },
+    {
+      "country": "Slovakia",
+      "iso": "SK",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 155.3
+    },
+    {
+      "country": "Slovenia",
+      "iso": "SI",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 255.6
+    },
+    {
+      "country": "Spain",
+      "iso": "ES",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 139.6
+    },
+    {
+      "country": "Sweden",
+      "iso": "SE",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 16.4
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "source": "EMERGING",
+      "type": "Monetary",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 410.6
+    },
+    {
+      "country": "Austria",
+      "iso": "AT",
+      "source": "EMERGING",
+      "type": "Monetary",
       "flow": "direct",
       "year": 2023,
       "value": 213.9
@@ -5397,233 +5622,8 @@
       "source": "EMERGING",
       "type": "Monetary",
       "flow": "lifecycle",
-      "year": 2017,
-      "value": 67.2
-    },
-    {
-      "country": "Belgium",
-      "iso": "BE",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 81.1
-    },
-    {
-      "country": "Bulgaria",
-      "iso": "BG",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 758.2
-    },
-    {
-      "country": "Croatia",
-      "iso": "HR",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 117.6
-    },
-    {
-      "country": "Czechia",
-      "iso": "CZ",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 247.9
-    },
-    {
-      "country": "Denmark",
-      "iso": "DK",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 71.3
-    },
-    {
-      "country": "Estonia",
-      "iso": "EE",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 755.1
-    },
-    {
-      "country": "Finland",
-      "iso": "FI",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 154.1
-    },
-    {
-      "country": "France",
-      "iso": "FR",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 59.8
-    },
-    {
-      "country": "Germany",
-      "iso": "DE",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 398.3
-    },
-    {
-      "country": "Greece",
-      "iso": "GR",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 420.8
-    },
-    {
-      "country": "Hungary",
-      "iso": "HU",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 124.6
-    },
-    {
-      "country": "Ireland",
-      "iso": "IE",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 271.6
-    },
-    {
-      "country": "Italy",
-      "iso": "IT",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 149.0
-    },
-    {
-      "country": "Latvia",
-      "iso": "LV",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 83.3
-    },
-    {
-      "country": "Lithuania",
-      "iso": "LT",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 30.8
-    },
-    {
-      "country": "Netherlands",
-      "iso": "NL",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 333.6
-    },
-    {
-      "country": "Poland",
-      "iso": "PL",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 434.0
-    },
-    {
-      "country": "Portugal",
-      "iso": "PT",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 462.8
-    },
-    {
-      "country": "Romania",
-      "iso": "RO",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 239.6
-    },
-    {
-      "country": "Slovakia",
-      "iso": "SK",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 155.3
-    },
-    {
-      "country": "Slovenia",
-      "iso": "SI",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 255.6
-    },
-    {
-      "country": "Spain",
-      "iso": "ES",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 139.6
-    },
-    {
-      "country": "Sweden",
-      "iso": "SE",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 16.4
-    },
-    {
-      "country": "United States",
-      "iso": "US",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
-      "year": 2017,
-      "value": 410.6
-    },
-    {
-      "country": "Austria",
-      "iso": "AT",
-      "source": "EMERGING",
-      "type": "Monetary",
-      "flow": "lifecycle",
       "year": 2023,
-      "value": 447.9
+      "value": 447.8
     },
     {
       "country": "Belgium",
@@ -5848,7 +5848,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 57142143.3
+      "value": 205.7
     },
     {
       "country": "Belgium",
@@ -5857,7 +5857,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 50334150.1
+      "value": 181.2
     },
     {
       "country": "Bulgaria",
@@ -5866,7 +5866,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 118759297.4
+      "value": 427.5
     },
     {
       "country": "Czechia",
@@ -5875,7 +5875,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 165245476.2
+      "value": 594.9
     },
     {
       "country": "Germany",
@@ -5884,7 +5884,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 98470263.1
+      "value": 354.5
     },
     {
       "country": "Denmark",
@@ -5893,7 +5893,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 44059075.0
+      "value": 158.6
     },
     {
       "country": "Estonia",
@@ -5902,7 +5902,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 64406826.2
+      "value": 231.9
     },
     {
       "country": "Spain",
@@ -5911,7 +5911,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 50544473.2
+      "value": 182.0
     },
     {
       "country": "Finland",
@@ -5920,7 +5920,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 37699801.0
+      "value": 135.7
     },
     {
       "country": "France",
@@ -5929,7 +5929,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 23027066.4
+      "value": 82.9
     },
     {
       "country": "Greece",
@@ -5938,7 +5938,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 113678387.5
+      "value": 409.2
     },
     {
       "country": "Croatia",
@@ -5947,7 +5947,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 64816935.9
+      "value": 233.3
     },
     {
       "country": "Hungary",
@@ -5956,7 +5956,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 62847673.5
+      "value": 226.3
     },
     {
       "country": "Ireland",
@@ -5965,7 +5965,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 86628135.5
+      "value": 311.9
     },
     {
       "country": "Italy",
@@ -5974,7 +5974,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 92019164.9
+      "value": 331.3
     },
     {
       "country": "Lithuania",
@@ -5983,7 +5983,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 56758767.2
+      "value": 204.3
     },
     {
       "country": "Latvia",
@@ -5992,7 +5992,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 89143238.0
+      "value": 320.9
     },
     {
       "country": "Netherlands",
@@ -6001,7 +6001,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 85953373.8
+      "value": 309.4
     },
     {
       "country": "Poland",
@@ -6010,7 +6010,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 191926464.6
+      "value": 690.9
     },
     {
       "country": "Portugal",
@@ -6019,7 +6019,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 45422859.3
+      "value": 163.5
     },
     {
       "country": "Romania",
@@ -6028,7 +6028,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 99281758.2
+      "value": 357.4
     },
     {
       "country": "Sweden",
@@ -6037,7 +6037,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 7487290.1
+      "value": 27.0
     },
     {
       "country": "Slovenia",
@@ -6046,7 +6046,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 67788999.8
+      "value": 244.0
     },
     {
       "country": "Slovakia",
@@ -6055,7 +6055,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 71741758.0
+      "value": 258.3
     },
     {
       "country": "United States",
@@ -6064,7 +6064,7 @@
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
-      "value": 107382725.4
+      "value": 386.6
     }
   ],
   "sources": [

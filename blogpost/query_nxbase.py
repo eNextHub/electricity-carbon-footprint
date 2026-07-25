@@ -55,22 +55,26 @@ SOURCES: dict[str, tuple[str, str, dict[str, str]]] = {
                {"lifecycle": "Footprint"}),
 }
 
-# Native monetary IO sources — converted to gCO2eq/kWh via the price context here.
-# (EMERGING stays here until its proper from_mario ingestion.)
-NATIVE_SOURCES: dict[str, tuple[str, str, dict[str, str]]] = {
-    "EMERGING": ("EMERGING — electricity GHG EF, native monetary (Citterio)", "Monetary",
-                 {"direct": "Intensity", "lifecycle": "Footprint"}),
-}
+# Open EMERGING, ingested via from_mario (open, CC BY 4.0): native monetary
+# footprint by CO2-by-fuel satellite (MtCO2eq/MUSD). Per country we sum the 7
+# fuel rows to a CO2 total, then convert to gCO2eq/kWh via the price context +
+# ECB.FX — the same engine as the API. label -> {source short: year}.
+EMERGING_OPEN: dict[int, str] = {2017: "EMERGING 2017", 2023: "EMERGING 2023"}
+EMERGING_PARAM_FLOW = {"Intensity": "direct", "Footprint": "lifecycle"}
 
 YEARS = [2017, 2023]
 EXCLUDE = {"Cyprus", "Luxembourg", "Malta"}  # CY, LU, MT — dropped in the paper
 
 # unit_types for the local conversion (matches the governed `unit` table).
+# Every unit that can appear in a source or target must be classified here, or
+# convert_unit can't retarget it (e.g. a missing "TJ" left nxsut's /TJ
+# denominator unconverted -> values 1e6x too large).
 _UT = {
     "kgCO2eq": "mass-equivalent", "gCO2eq": "mass-equivalent", "tCO2eq": "mass-equivalent",
     "ktCO2eq": "mass-equivalent", "MtCO2eq": "mass-equivalent",
     "MEUR": "currency", "EUR": "currency", "USD": "currency", "MUSD": "currency", "kUSD": "currency",
-    "kWh": "energy",
+    "kWh": "energy", "MWh": "energy", "GWh": "energy", "TWh": "energy",
+    "J": "energy", "kJ": "energy", "MJ": "energy", "GJ": "energy", "TJ": "energy", "PJ": "energy",
 }
 
 ISO2 = {
@@ -115,6 +119,33 @@ def _to_gkwh(value, unit, site, year, prices, usdeur):
     return round(value * hit[0], 1) if hit else None
 
 
+def _emerging_open(api_url, prices, usdeur):
+    """Open EMERGING (from_mario): per country, sum the 7 CO2-by-fuel rows to a
+    total and convert MtCO2eq/MUSD -> gCO2eq/kWh. Returns Figure-2 records."""
+    recs: list[dict] = []
+    got = False
+    for yr, short in EMERGING_OPEN.items():
+        df = query(api_url, source=short)  # anonymous; open tier
+        if df.empty:
+            continue
+        for param, flow in EMERGING_PARAM_FLOW.items():
+            sub = df[df["parameter"] == param]
+            if sub.empty:
+                continue
+            totals = sub.groupby("site")["value"].sum()   # sum over the 7 fuels
+            units = sub.groupby("site")["unit"].first()
+            for site, total in totals.items():
+                if site not in ISO2 or site in EXCLUDE:
+                    continue
+                val = _to_gkwh(float(total), units[site], site, yr, prices, usdeur)
+                if val is None:
+                    continue
+                recs.append({"country": site, "iso": ISO2[site], "source": "EMERGING",
+                             "type": "Monetary", "flow": flow, "year": yr, "value": round(val, 1)})
+                got = True
+    return recs, got
+
+
 def fetch_figure2(api_url: str = API_URL) -> dict:
     """Every (source, flow, year, country) point for Figure 2 (see module doc)."""
     # index Footprint/Intensity once: (source, parameter, site, year) -> (value, unit)
@@ -157,7 +188,12 @@ def fetch_figure2(api_url: str = API_URL) -> dict:
                 present.append({"label": label, "type": stype})
 
     emit(SOURCES, convert=False)
-    emit(NATIVE_SOURCES, convert=True)
+
+    # Open EMERGING (from_mario), converted from native monetary here.
+    em_recs, em_got = _emerging_open(api_url, prices, usdeur)
+    if em_got:
+        records.extend(em_recs)
+        present.append({"label": "EMERGING", "type": "Monetary"})
 
     # nxsut 3.0 — eNextGen's open supply-use table. Its electricity **need**
     # footprint is a by-substance GHG account, so aggregate to CO2eq (gwp) and

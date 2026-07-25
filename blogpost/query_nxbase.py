@@ -10,12 +10,16 @@ Figure 2 crosses two source-type dimensions (Citterio et al., JIE 2026):
   * **type**: monetary (input-output) vs physical (LCA / measured)
 and two years (2017, 2023). Marker shape = source, colour = type.
 
+Two kinds of source:
+  * elaborated g/kWh sources served directly (SOURCES);
+  * native **monetary** IO sources (EMERGING/EORA/GLORIA), fetched in native
+    units (kgCO2eq/MEUR, MtCO2eq/MUSD, …) and converted to gCO2eq/kWh here with
+    nxbase's own price context + governed ECB.FX (the same engine the API uses).
+
 Run it to (re)generate ``blogpost/data/figure2.json``:
 
     python blogpost/query_nxbase.py            # localhost dev API
     NXBASE_API_URL=https://<hosted> python blogpost/query_nxbase.py
-
-Requires the ``nxbase`` client (``pip install nxbase``) and a reachable open API.
 """
 
 from __future__ import annotations
@@ -25,15 +29,11 @@ import os
 from pathlib import Path
 
 from nxbase.client import query  # official client; token=None -> anonymous
+from nxbase.units import convert_unit
 
 API_URL = os.environ.get("NXBASE_API_URL", "http://127.0.0.1:8000")
 
-# Source config, matching the paper's physical_efs typology. Each entry:
-#   label -> (nxbase source name, type, {flow: nxbase parameter that carries it})
-# flow is the Figure-2 axis: "direct" | "lifecycle". The nxbase parameter is
-# usually Intensity->direct / Footprint->lifecycle; the exception is EMBER,
-# which the paper places in the life-cycle panels though nxbase stores its value
-# under Intensity (EMBER's operational CO2 intensity) — we follow the paper.
+# Elaborated sources already in gCO2eq/kWh. label -> (nxbase name, type, {flow: parameter}).
 SOURCES: dict[str, tuple[str, str, dict[str, str]]] = {
     "GTAP": ("GTAP 11 Power — electricity GHG EF (Citterio elaborated)", "Monetary",
              {"direct": "Intensity", "lifecycle": "Footprint"}),
@@ -41,26 +41,34 @@ SOURCES: dict[str, tuple[str, str, dict[str, str]]] = {
                      {"direct": "Intensity", "lifecycle": "Footprint"}),
     "EXIOBASE pxp": ("EXIOBASE Monetary 3.10.2 pxp — electricity GHG EF (Citterio elaborated)", "Monetary",
                      {"direct": "Intensity", "lifecycle": "Footprint"}),
-    "EMERGING": ("EMERGING — electricity GHG EF (Citterio elaborated)", "Monetary",
-                 {"direct": "Intensity", "lifecycle": "Footprint"}),
-    "EORA": ("Eora26 — electricity GHG EF (Citterio elaborated)", "Monetary",
-             {"direct": "Intensity", "lifecycle": "Footprint"}),
-    "GLORIA": ("GLORIA — electricity GHG footprint (Citterio elaborated)", "Monetary",
-               {"lifecycle": "Footprint"}),
-    "NREL": ("NREL LCA — electricity GHG footprint (Citterio elaborated)", "Physical",
-             {"lifecycle": "Footprint"}),
-    "IPCC": ("IPCC — electricity GHG footprint (Citterio elaborated)", "Physical",
-             {"lifecycle": "Footprint"}),
+    "NREL": ("NREL LCA — electricity GHG footprint (Citterio elaborated)", "Physical", {"lifecycle": "Footprint"}),
+    "IPCC": ("IPCC — electricity GHG footprint (Citterio elaborated)", "Physical", {"lifecycle": "Footprint"}),
     "JRC": ("JRC — electricity GHG footprint (Citterio elaborated)", "Physical",
             {"direct": "Intensity", "lifecycle": "Footprint"}),
-    "EMBER": ("EMBER Yearly Electricity Data (CO2 intensity) 2025", "Physical",
-              {"lifecycle": "Intensity"}),  # paper: life-cycle panel; nxbase param Intensity
-    "Egrid": ("eGRID — US electricity GHG intensity (Citterio elaborated)", "Physical",
-              {"direct": "Intensity"}),
+    "EMBER": ("EMBER Yearly Electricity Data (CO2 intensity) 2025", "Physical", {"lifecycle": "Intensity"}),
+    "Egrid": ("eGRID — US electricity GHG intensity (Citterio elaborated)", "Physical", {"direct": "Intensity"}),
+}
+
+# Native monetary IO sources — converted to gCO2eq/kWh via the price context here.
+NATIVE_SOURCES: dict[str, tuple[str, str, dict[str, str]]] = {
+    "EMERGING": ("EMERGING — electricity GHG EF, native monetary (Citterio)", "Monetary",
+                 {"direct": "Intensity", "lifecycle": "Footprint"}),
+    "EORA": ("Eora26 — electricity GHG EF, native monetary (Citterio)", "Monetary",
+             {"direct": "Intensity", "lifecycle": "Footprint"}),
+    "GLORIA": ("GLORIA — electricity GHG footprint, native monetary (Citterio)", "Monetary",
+               {"lifecycle": "Footprint"}),
 }
 
 YEARS = [2017, 2023]
 EXCLUDE = {"Cyprus", "Luxembourg", "Malta"}  # CY, LU, MT — dropped in the paper
+
+# unit_types for the local conversion (matches the governed `unit` table).
+_UT = {
+    "kgCO2eq": "mass-equivalent", "gCO2eq": "mass-equivalent", "tCO2eq": "mass-equivalent",
+    "ktCO2eq": "mass-equivalent", "MtCO2eq": "mass-equivalent",
+    "MEUR": "currency", "EUR": "currency", "USD": "currency", "MUSD": "currency", "kUSD": "currency",
+    "kWh": "energy",
+}
 
 ISO2 = {
     "Austria": "AT", "Belgium": "BE", "Bulgaria": "BG", "Croatia": "HR",
@@ -73,49 +81,80 @@ ISO2 = {
 }
 
 
-def fetch_figure2(api_url: str = API_URL) -> dict:
-    """Anonymously fetch every (source, flow, year, country) point for Figure 2.
+def _prices_and_fx(api_url: str):
+    """Governed electricity prices {(site, year): (value, unit)} and USD-per-EUR
+    ECB rates {year: rate} — for converting native monetary IO to gCO2eq/kWh."""
+    prices = {}
+    pdf = query(api_url, parameter="Price")
+    for _, r in pdf.iterrows():
+        prices[(r["site"], int(r["period"]))] = (float(r["value"]), r["unit"])
+    usdeur = {}
+    fdf = query(api_url, parameter="Exchange rate")
+    for _, r in fdf.iterrows():
+        q = str(r.get("flow_quote") or r.get("flow") or "")
+        if "US dollar" in q or q.startswith("US"):
+            per = r.get("period")
+            if per is not None:
+                usdeur[int(per)] = float(r["value"])
+    return prices, usdeur
 
-    Returns ``{"records": [...], "sources": [...]}`` where each record is
-    ``{country, iso, source, type, flow, year, value}`` (value gCO2eq/kWh; EMBER
-    is operational CO2, g/kWh) and ``sources`` lists the source metadata
-    (label, type) in a stable order for the legend. Only nxbase ``open`` sources
-    that actually returned rows appear.
-    """
-    # Query each nxbase parameter once, over both years; index by
-    # (source name, parameter, country, year) -> value.
-    idx: dict[tuple, float] = {}
+
+def _to_gkwh(value, unit, site, year, prices, usdeur):
+    """native monetary value -> gCO2eq/kWh via the price context (+ ECB.FX for
+    US$-denominated units), using the same convert_unit engine as the API."""
+    if (site, year) not in prices:
+        return None
+    pval, punit = prices[(site, year)]  # (0.067, "EUR/kWh")
+    contexts = [(pval, punit, "price")]
+    if "USD" in unit and year in usdeur:  # EUR/kWh -> USD/kWh via governed ECB.FX
+        contexts.append((pval * usdeur[year], "USD/kWh", "price via FX"))
+    hit = convert_unit(unit, {"currency": "kWh", "mass-equivalent": "gCO2eq"}, _UT, contexts=contexts)
+    return round(value * hit[0], 1) if hit else None
+
+
+def fetch_figure2(api_url: str = API_URL) -> dict:
+    """Every (source, flow, year, country) point for Figure 2 (see module doc)."""
+    # index Footprint/Intensity once: (source, parameter, site, year) -> (value, unit)
+    idx: dict[tuple, tuple[float, str]] = {}
     for parameter in ("Footprint", "Intensity"):
         df = query(api_url, parameter=parameter)  # token=None (anonymous)
-        if df.empty:
-            continue
         for _, r in df.iterrows():
             try:
                 yr = int(r["period"])
             except (TypeError, ValueError):
                 continue
-            idx[(r["source"], parameter, r["site"], yr)] = float(r["value"])
+            idx[(r["source"], parameter, r["site"], yr)] = (float(r["value"]), r["unit"])
 
+    prices, usdeur = _prices_and_fx(api_url)
     records: list[dict] = []
     present: list[dict] = []
-    for label, (nxname, stype, flows) in SOURCES.items():
-        got_any = False
-        for flow, parameter in flows.items():
-            for yr in YEARS:
-                for country in ISO2:
-                    if country in EXCLUDE:
-                        continue
-                    v = idx.get((nxname, parameter, country, yr))
-                    if v is None:
-                        continue
-                    records.append({
-                        "country": country, "iso": ISO2[country], "source": label,
-                        "type": stype, "flow": flow, "year": yr, "value": round(v, 1),
-                    })
-                    got_any = True
-        if got_any:
-            present.append({"label": label, "type": stype})
 
+    def emit(config, convert):
+        for label, (nxname, stype, flows) in config.items():
+            got = False
+            for flow, parameter in flows.items():
+                for yr in YEARS:
+                    for country in ISO2:
+                        if country in EXCLUDE:
+                            continue
+                        vu = idx.get((nxname, parameter, country, yr))
+                        if vu is None:
+                            continue
+                        value, unit = vu
+                        if convert:
+                            value = _to_gkwh(value, unit, country, yr, prices, usdeur)
+                            if value is None:
+                                continue
+                        records.append({
+                            "country": country, "iso": ISO2[country], "source": label,
+                            "type": stype, "flow": flow, "year": yr, "value": round(value, 1),
+                        })
+                        got = True
+            if got:
+                present.append({"label": label, "type": stype})
+
+    emit(SOURCES, convert=False)
+    emit(NATIVE_SOURCES, convert=True)
     return {"records": records, "sources": present}
 
 
@@ -124,9 +163,8 @@ def main() -> None:
     out = Path(__file__).resolve().parent / "data" / "figure2.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2))
-    n = len(data["records"])
     combos = sorted({(r["flow"], r["year"]) for r in data["records"]})
-    print(f"wrote {n} records, {len(data['sources'])} sources -> {out}")
+    print(f"wrote {len(data['records'])} records, {len(data['sources'])} sources -> {out}")
     for flow, yr in combos:
         rs = [r for r in data["records"] if r["flow"] == flow and r["year"] == yr]
         srcs = sorted({r["source"] for r in rs})

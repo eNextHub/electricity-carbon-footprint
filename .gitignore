@@ -5,3 +5,10 @@ support/Electricity_Prices.xlsx
 emission factors/input-output tables/_other_unused/GTAP_IOT_12.Power.MRIO_2017.csv
 emission factors/input-output tables/_other_unused/GTAP_IOT_12.Power.MRIO_2023.csv
 plots/figures/figure_2_electricity_carbon_footprint.tiff
+Citterio_JIE_2026.pdf
+Citterio_JIE_2026_SM1.docx
+Citterio_JIE_2026_SM2.xlsx
+
+# Private working notes for the enextgen_blogpost project (internal strategy,
+# nxbase visibility decisions): must NOT ship in this open/public repo.
+docs/blogpost/

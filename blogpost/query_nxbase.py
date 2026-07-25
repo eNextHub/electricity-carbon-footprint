@@ -158,6 +158,31 @@ def fetch_figure2(api_url: str = API_URL) -> dict:
 
     emit(SOURCES, convert=False)
     emit(NATIVE_SOURCES, convert=True)
+
+    # nxsut 3.0 — eNextGen's open supply-use table. Its electricity **need**
+    # footprint is a by-substance GHG account, so aggregate to CO2eq (gwp) and
+    # convert tCO2eq/TJ -> gCO2eq/kWh (same-dimension). 2023 only. (Physical,
+    # life-cycle; the open successor of the paper's EXIOBASE-hybrid.)
+    from nxbase.client import gwp
+    nxs = []
+    for src, yr in (("NXS30.GHG.Y23", 2023),):
+        gdf = gwp(api_url, scheme="GHG.AR5.Y100", source=src, commodity="Electricity need")
+        for _, r in gdf.iterrows():
+            site = r["site"]
+            if site not in ISO2 or site in EXCLUDE:
+                continue
+            hit = convert_unit(r["unit"], {"mass-equivalent": "gCO2eq", "energy": "kWh"}, _UT)
+            if not hit:
+                continue
+            nxs.append({
+                "country": site, "iso": ISO2[site], "source": "nxsut 3.0",
+                "type": "Physical", "flow": "lifecycle", "year": yr,
+                "value": round(float(r["value"]) * hit[0], 1),
+            })
+    if nxs:
+        records.extend(nxs)
+        present.append({"label": "nxsut 3.0", "type": "Physical"})
+
     return {"records": records, "sources": present}
 
 

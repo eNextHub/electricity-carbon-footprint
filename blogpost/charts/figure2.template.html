@@ -33,7 +33,10 @@
   .f2-seg button[aria-pressed="true"], .f2-seg button.on{background:var(--ink); color:var(--surface-1)}
   .f2-seg .lab{font-size:.66rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); padding:0 8px 0 2px; align-self:center}
   .f2-spacer{flex:1 1 20px}
-  .f2-legend{display:flex; flex-wrap:wrap; gap:5px 13px; align-items:center; margin:2px 0 10px}
+  .f2-fs{font:inherit; font-size:.78rem; color:var(--ink-2); background:transparent; border:1px solid var(--ring); border-radius:8px; padding:5px 11px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+  .f2-fs:hover{background:var(--btn)}
+  .f2-legend{display:flex; flex-direction:column; gap:4px; align-items:flex-start; margin:2px 0 10px}
+  .f2-leg-row{display:flex; flex-wrap:wrap; gap:5px 13px; align-items:center}
   .f2-leg{display:inline-flex; align-items:center; gap:6px; font-size:.76rem; color:var(--ink-2)}
   .f2-leg.src{cursor:pointer; user-select:none; border-radius:5px; padding:1px 4px; margin:-1px -4px}
   .f2-leg.src:hover{background:color-mix(in srgb, var(--ink) 7%, transparent)}
@@ -64,6 +67,10 @@
   table.f2-tab th:first-child, table.f2-tab td:first-child{text-align:left; font-variant-numeric:normal; position:sticky; left:0; background:var(--surface-1)}
   table.f2-tab thead th{color:var(--ink-2); font-weight:600; border-bottom:1.5px solid var(--axis)}
   .fig2 .foot{font-size:.72rem; color:var(--muted); margin:12px 0 0; line-height:1.45}
+  .fig2 .foot a{color:inherit; text-decoration:underline; text-underline-offset:2px}
+  .fig2:fullscreen{max-width:none; width:100vw; height:100vh; overflow-y:auto; border:0; border-radius:0; padding:26px clamp(20px,5vw,80px)}
+  .fig2:fullscreen .sub{max-width:80ch}
+  .fig2:fullscreen .f2-wrap svg.plot{min-width:0}
   [hidden]{display:none !important}
 </style>
 
@@ -90,15 +97,20 @@
       <button data-view="chart" class="on" role="tab" aria-selected="true">Chart</button>
       <button data-view="table" role="tab" aria-selected="false">Table</button>
     </div>
+    <button class="f2-fs" id="f2-fs" type="button" aria-label="Toggle full screen">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 6V2.5H6M14 6V2.5h-3.5M2.5 10v3.5H6M14 10v3.5h-3.5"/></svg>
+      <span>Full screen</span>
+    </button>
   </div>
 
   <div class="f2-legend" id="f2-legend"></div>
   <div class="f2-wrap" id="f2-wrap"></div>
   <div class="f2-tablewrap" id="f2-tablewrap" hidden></div>
-  <p class="foot">Data: eNextGen <b>nxbase</b> (open tier, anonymous query) — GTAP &amp; EXIOBASE monetary input–output and
-    NREL / IPCC / JRC life-cycle factors applied to national generation mixes (Citterio et al., JIE 2026); EMBER &amp; eGRID
-    measured. gCO₂eq/kWh. Cyprus, Luxembourg, Malta excluded (as in the paper). More monetary sources (EMERGING, GLORIA, Eora)
-    arrive as they are ingested.</p>
+  <p class="foot">All series are served through eNextGen <b>nxbase</b> (open tier, anonymous query), in gCO₂eq/kWh.
+    EMBER (measured grid intensities) and <b>nxsut 3.0</b> (eNextGen's open supply–use model) are native nxbase datasets;
+    the per-country figures for GTAP, EXIOBASE, Eora, GLORIA, EMERGING, NREL, IPCC, JRC and Electricity Maps are taken
+    directly from the article's supplementary material — <a href="https://doi.org/10.1007/s44498-026-00148-3">Citterio et al.
+    (2026), <i>Journal of Industrial Ecology</i></a> — and republished in nxbase under its CC&nbsp;BY&nbsp;4.0 licence.</p>
 </div>
 
 <script>
@@ -110,11 +122,14 @@ const F2 = __DATA__;
   const legendEl = root.querySelector('#f2-legend');
   const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
-  // Marker shape per source (hollow); type -> colour class.
+  // Marker shape per source (hollow) — matched to Citterio et al. (JIE 2026) Fig. 2:
+  // GTAP ✕, EXIO ixi ▷, EXIO pxp ◁, EMERGING ✚, EORA ◇, GLORIA ▽, EMBER ✶,
+  // NREL ⬡, IPCC ⬠, JRC ○, Electricity Maps □. nxsut 3.0 (△) and eGRID (⯃) are
+  // extra sources not in the paper, given free shapes.
   const SHAPE = {
     "GTAP":"cross", "EXIOBASE ixi":"triR", "EXIOBASE pxp":"triL", "EMERGING":"plus",
     "EORA":"diamond", "GLORIA":"triD", "EMBER":"star", "NREL":"hex", "IPCC":"pent",
-    "JRC":"circle", "Egrid":"square", "EMAPS":"triU"
+    "JRC":"circle", "EMAPS":"square", "Egrid":"octagon", "nxsut 3.0":"triU"
   };
   const TYPECLS = {Monetary:"mono", Physical:"phys"};
   const state = {flow:"lifecycle", year:2017, view:"chart", hidden:new Set()};
@@ -133,6 +148,7 @@ const F2 = __DATA__;
       case "plus": return `<path class="f2-mk ${cls}" d="M${c-r},${y} H${c+r} M${c},${y-r} V${y+r}"/>`;
       case "cross": return `<path class="f2-mk ${cls}" d="M${c-r*0.8},${y-r*0.8} L${c+r*0.8},${y+r*0.8} M${c-r*0.8},${y+r*0.8} L${c+r*0.8},${y-r*0.8}"/>`;
       case "hex": { const a=[]; for(let i=0;i<6;i++){const t=Math.PI/6+i*Math.PI/3; a.push([c+r*Math.cos(t),y+r*Math.sin(t)]);} return p(a); }
+      case "octagon": { const a=[]; for(let i=0;i<8;i++){const t=Math.PI/8+i*Math.PI/4; a.push([c+r*1.08*Math.cos(t),y+r*1.08*Math.sin(t)]);} return p(a); }
       case "pent": { const a=[]; for(let i=0;i<5;i++){const t=-Math.PI/2+i*2*Math.PI/5; a.push([c+r*Math.cos(t),y+r*Math.sin(t)]);} return p(a); }
       case "star": { const a=[]; for(let i=0;i<10;i++){const rr=i%2?r*0.46:r*1.15; const t=-Math.PI/2+i*Math.PI/5; a.push([c+rr*Math.cos(t),y+rr*Math.sin(t)]);} return p(a); }
       default: return `<circle class="f2-mk ${cls}" cx="${c}" cy="${y}" r="${r}"/>`;
@@ -164,9 +180,10 @@ const F2 = __DATA__;
     ['Monetary','Physical'].forEach(tp=>{
       const ss = present.filter(s=>meta[s]===tp);
       if(!ss.length) return;
-      lg += `<span class="f2-typehead ${TYPECLS[tp]}">${tp==='Monetary'?'Monetary (IO)':'Physical (LCA / measured)'}</span>`;
+      let row = `<span class="f2-typehead ${TYPECLS[tp]}">${tp==='Monetary'?'Monetary (IO)':'Physical (LCA / measured)'}</span>`;
       ss.forEach(s=>{ const off=state.hidden.has(s);
-        lg += `<span class="f2-leg src${off?' off':''}" data-src="${esc(s)}" role="button" tabindex="0" aria-pressed="${!off}" title="Click to show/hide"><svg width="16" height="16" viewBox="0 0 16 16">${marker(SHAPE[s]||'circle',8,8,5,TYPECLS[tp])}</svg><span class="lg-nm">${esc(s)}</span></span>`; });
+        row += `<span class="f2-leg src${off?' off':''}" data-src="${esc(s)}" role="button" tabindex="0" aria-pressed="${!off}" title="Click to show/hide · double-click to isolate"><svg width="16" height="16" viewBox="0 0 16 16">${marker(SHAPE[s]||'circle',8,8,5,TYPECLS[tp])}</svg><span class="lg-nm">${esc(s)}</span></span>`; });
+      lg += `<div class="f2-leg-row">${row}</div>`;
     });
     legendEl.innerHTML = lg;
 
@@ -227,7 +244,7 @@ const F2 = __DATA__;
     const h=e.target.closest('.f2-hit');
     if(!h){ tt.hidden=true; return; }
     const tlab=h.dataset.t==='Monetary'?'monetary (input–output)':'physical (LCA / measured)';
-    tt.innerHTML=`<b>${esc(h.dataset.c)}</b> · ${esc(h.dataset.s)}<br><span class="v">${h.dataset.v}</span> gCO₂eq/kWh<br><span style="opacity:.72">${tlab}</span>`;
+    tt.innerHTML=`<b>${esc(h.dataset.s)}</b><br>${esc(h.dataset.c)}<br><span class="v">${h.dataset.v}</span> gCO₂eq/kWh<br><span style="opacity:.72">${tlab}</span>`;
     tt.hidden=false;
     const pad=14; let lx=e.clientX+pad, ly=e.clientY+pad, bb=tt.getBoundingClientRect();
     if(lx+bb.width>innerWidth-8) lx=e.clientX-bb.width-pad;
@@ -244,14 +261,44 @@ const F2 = __DATA__;
     wrap.hidden=state.view!=='chart'; tblwrap.hidden=state.view!=='table';
   }));
 
+  const fsBtn=root.querySelector('#f2-fs');
+  fsBtn.addEventListener('click', ()=>{
+    if(document.fullscreenElement===root) document.exitFullscreen();
+    else if(root.requestFullscreen) root.requestFullscreen().catch(()=>{});
+  });
+  document.addEventListener('fullscreenchange', ()=>{
+    fsBtn.querySelector('span').textContent = document.fullscreenElement===root ? 'Exit full screen' : 'Full screen';
+  });
+
+  function presentSrcs(){
+    return [...new Set(F2.records.filter(r=>r.flow===state.flow && r.year===state.year).map(r=>r.source))];
+  }
   function toggleSrc(el){
     const src=el && el.dataset.src; if(!src) return;
     if(state.hidden.has(src)) state.hidden.delete(src); else state.hidden.add(src);
     render();
   }
-  legendEl.addEventListener('click', e=> toggleSrc(e.target.closest('.f2-leg.src')));
+  function isolateSrc(el){                                   // double-click: solo this series
+    const src=el && el.dataset.src; if(!src) return;
+    const others=presentSrcs().filter(s=>s!==src);
+    const alreadySolo = !state.hidden.has(src) && others.every(s=>state.hidden.has(s));
+    state.hidden = alreadySolo ? new Set() : new Set(others);  // toggle: re-click restores all
+    render();
+  }
+  let clickTimer=null;
+  legendEl.addEventListener('click', e=>{
+    const el=e.target.closest('.f2-leg.src'); if(!el) return;
+    if(clickTimer) return;                                   // second click of a dblclick — ignore
+    clickTimer=setTimeout(()=>{ clickTimer=null; toggleSrc(el); }, 200);
+  });
+  legendEl.addEventListener('dblclick', e=>{
+    const el=e.target.closest('.f2-leg.src'); if(!el) return;
+    clearTimeout(clickTimer); clickTimer=null; isolateSrc(el);
+  });
   legendEl.addEventListener('keydown', e=>{
-    if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleSrc(e.target.closest('.f2-leg.src')); }
+    const el=e.target.closest('.f2-leg.src'); if(!el) return;
+    if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleSrc(el); }
+    else if(e.key==='i' || e.key==='I'){ e.preventDefault(); isolateSrc(el); }
   });
 
   render();

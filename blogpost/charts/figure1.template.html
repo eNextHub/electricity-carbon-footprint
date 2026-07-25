@@ -1,0 +1,259 @@
+<style>
+  .fig1{
+    color-scheme:light;
+    --surface-1:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,0.12);
+    --foss:#eb6834;   /* fossil — orange */
+    --lowc:#2a78d6;   /* low-carbon — blue */
+    --btn:#f0efec;
+    background:var(--surface-1); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    max-width:1100px; margin:0 auto; padding:22px 22px 16px;
+    border:1px solid var(--ring); border-radius:12px;
+  }
+  @media (prefers-color-scheme:dark){ :root:where(:not([data-theme="light"])) .fig1{
+    color-scheme:dark;
+    --surface-1:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
+    --grid:#2c2c2a; --axis:#3a3a37; --ring:rgba(255,255,255,0.14);
+    --foss:#d95926; --lowc:#3987e5; --btn:#26261f;
+  }}
+  :root[data-theme="dark"] .fig1{
+    color-scheme:dark;
+    --surface-1:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
+    --grid:#2c2c2a; --axis:#3a3a37; --ring:rgba(255,255,255,0.14);
+    --foss:#d95926; --lowc:#3987e5; --btn:#26261f;
+  }
+  .fig1 *{box-sizing:border-box}
+  .fig1 h3{font-size:1.16rem; font-weight:650; margin:0 0 3px; letter-spacing:-.01em; text-wrap:balance}
+  .fig1 .sub{font-size:.85rem; color:var(--ink-2); margin:0 0 13px; line-height:1.45; max-width:74ch}
+  .fig1 .sub b.foss{color:var(--foss)} .fig1 .sub b.lowc{color:var(--lowc)}
+  .f1-ctrl{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-bottom:10px}
+  .f1-seg{display:inline-flex; border:1px solid var(--ring); border-radius:8px; overflow:hidden}
+  .f1-seg button{font:inherit; font-size:.78rem; color:var(--ink-2); background:transparent; border:0; padding:5px 12px; cursor:pointer; white-space:nowrap}
+  .f1-seg button[aria-pressed="true"], .f1-seg button.on{background:var(--ink); color:var(--surface-1)}
+  .f1-seg .lab{font-size:.66rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); padding:0 8px 0 2px; align-self:center}
+  .f1-spacer{flex:1 1 20px}
+  .f1-fs{font:inherit; font-size:.78rem; color:var(--ink-2); background:transparent; border:1px solid var(--ring); border-radius:8px; padding:5px 11px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+  .f1-fs:hover{background:var(--btn)}
+  .f1-legend{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; margin:2px 0 10px; font-size:.74rem; color:var(--ink-2)}
+  .f1-legend .it{display:inline-flex; align-items:center; gap:6px}
+  .f1-legend .sw{width:22px; height:12px; border-radius:3px; border:1.5px solid var(--lowc); background:color-mix(in srgb, var(--lowc) 22%, transparent); flex:0 0 auto}
+  .f1-legend .sw.f{border-color:var(--foss); background:color-mix(in srgb, var(--foss) 22%, transparent)}
+  .f1-legend svg{overflow:visible; flex:0 0 auto}
+  .f1-srcs{display:flex; flex-wrap:wrap; gap:5px 7px; align-items:center; margin:0 0 12px}
+  .f1-srclab{font-size:.64rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-right:1px}
+  .f1-srcdiv{width:1px; align-self:stretch; background:var(--ring); margin:1px 4px}
+  .f1-src{font:inherit; font-size:.72rem; color:var(--ink-2); background:transparent; border:1px solid var(--ring); border-radius:6px; padding:2px 8px; cursor:pointer; user-select:none; display:inline-flex; align-items:center; gap:5px}
+  .f1-src:hover{background:var(--btn)} .f1-src:focus-visible{outline:2px solid var(--lowc); outline-offset:1px}
+  .f1-src[aria-pressed="false"]{opacity:.42} .f1-src[aria-pressed="false"] .nm{text-decoration:line-through}
+  .f1-src .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:var(--lowc)}
+  .f1-src.lit .dot{background:var(--muted)}
+  .f1-wrap{overflow-x:auto}
+  .f1-wrap svg.plot{display:block; width:100%; height:auto; min-width:520px}
+  .fig1 svg text{font-family:inherit}
+  .f1-grid line{stroke:var(--grid); stroke-width:1}
+  .f1-axis text{fill:var(--muted); font-size:11px}
+  .f1-ylab{fill:var(--ink-2); font-size:11.5px}
+  .f1-xtitle{fill:var(--muted); font-size:11px}
+  .f1-row:hover .f1-rowbg{fill:var(--ink); opacity:.045}
+  .f1-rowbg{fill:transparent}
+  .f1-box{stroke-width:1.6}
+  .f1-box.foss{stroke:var(--foss); fill:color-mix(in srgb, var(--foss) 17%, transparent)}
+  .f1-box.lowc{stroke:var(--lowc); fill:color-mix(in srgb, var(--lowc) 17%, transparent)}
+  .f1-wk{stroke-width:1.4} .f1-wk.foss{stroke:var(--foss)} .f1-wk.lowc{stroke:var(--lowc)}
+  .f1-med{stroke-width:2.4} .f1-med.foss{stroke:var(--foss)} .f1-med.lowc{stroke:var(--lowc)}
+  .f1-mean{stroke-width:1.4; stroke-dasharray:2 2; opacity:.85} .f1-mean.foss{stroke:var(--foss)} .f1-mean.lowc{stroke:var(--lowc)}
+  .f1-out{opacity:.5} .f1-out.foss{fill:var(--foss)} .f1-out.lowc{fill:var(--lowc)}
+  .f1-hit{fill:transparent; cursor:pointer}
+  .f1-note{font-size:.76rem; color:var(--muted); padding:10px 2px}
+  .f1-tt{position:fixed; z-index:30; pointer-events:none; background:var(--ink); color:var(--surface-1);
+    font-size:.76rem; line-height:1.4; padding:7px 10px; border-radius:6px; box-shadow:0 3px 12px rgba(0,0,0,.32); max-width:250px}
+  .f1-tt b{font-weight:650} .f1-tt .v{font-variant-numeric:tabular-nums} .f1-tt .r{color:var(--surface-1); opacity:.72}
+  .f1-tablewrap{overflow-x:auto; margin-top:2px}
+  table.f1-tab{border-collapse:collapse; width:100%; font-size:.77rem}
+  table.f1-tab th, table.f1-tab td{padding:5px 9px; text-align:right; border-bottom:1px solid var(--grid); font-variant-numeric:tabular-nums; white-space:nowrap}
+  table.f1-tab th:first-child, table.f1-tab td:first-child{text-align:left; font-variant-numeric:normal; position:sticky; left:0; background:var(--surface-1)}
+  table.f1-tab thead th{color:var(--ink-2); font-weight:600; border-bottom:1.5px solid var(--axis)}
+  .fig1 .foot{font-size:.72rem; color:var(--muted); margin:12px 0 0; line-height:1.45}
+  .fig1 .foot a{color:inherit; text-decoration:underline; text-underline-offset:2px}
+  .fig1:fullscreen{max-width:none; width:100vw; height:100vh; overflow-y:auto; border:0; border-radius:0; padding:26px clamp(20px,5vw,80px)}
+  .fig1:fullscreen .f1-wrap svg.plot{min-width:0}
+  [hidden]{display:none !important}
+</style>
+
+<div class="fig1" data-palette="#eb6834,#2a78d6">
+  <h3>Carbon footprint of electricity, by generation technology</h3>
+  <p class="sub">Reproducing Figure 1 of Citterio et al. (2026): physical-unit emission factors (gCO₂eq/kWh) for EU27 + US,
+    pooled across data sources. <b class="foss">Fossil</b> vs <b class="lowc">low-carbon</b>. Each box spans the interquartile
+    range (median = solid line, mean = dashed); whiskers reach 1.5×IQR; dots are outliers. Switch between direct and life-cycle
+    emissions, and zoom on the clean technologies.</p>
+
+  <div class="f1-ctrl">
+    <div class="f1-seg" id="f1-flow" role="group" aria-label="Emissions scope">
+      <span class="lab">Scope</span>
+      <button data-flow="direct" role="button" aria-pressed="false">Direct</button>
+      <button data-flow="lifecycle" role="button" aria-pressed="true">Life-cycle</button>
+    </div>
+    <div class="f1-seg" id="f1-clean" role="group" aria-label="Technology set">
+      <span class="lab">Show</span>
+      <button data-clean="all" role="button" aria-pressed="true">All</button>
+      <button data-clean="clean" role="button" aria-pressed="false">Low-carbon only</button>
+    </div>
+    <div class="f1-spacer"></div>
+    <div class="f1-seg" id="f1-view" role="tablist">
+      <button data-view="chart" class="on" role="tab" aria-selected="true">Chart</button>
+      <button data-view="table" role="tab" aria-selected="false">Table</button>
+    </div>
+    <button class="f1-fs" id="f1-fs" type="button" aria-label="Toggle full screen">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 6V2.5H6M14 6V2.5h-3.5M2.5 10v3.5H6M14 10v3.5h-3.5"/></svg>
+      <span>Full screen</span>
+    </button>
+  </div>
+
+  <div class="f1-legend">
+    <span class="it"><span class="sw f"></span>Fossil</span>
+    <span class="it"><span class="sw"></span>Low-carbon</span>
+    <span class="it"><svg width="34" height="16" viewBox="0 0 34 16"><rect x="2" y="3" width="30" height="10" rx="1.5" fill="none" stroke="var(--ink-2)" stroke-width="1.4"/><line x1="19" y1="3" x2="19" y2="13" stroke="var(--ink-2)" stroke-width="2.2"/></svg>IQR + median</span>
+    <span class="it"><svg width="20" height="16" viewBox="0 0 20 16"><line x1="10" y1="2" x2="10" y2="14" stroke="var(--ink-2)" stroke-width="1.4" stroke-dasharray="2 2"/></svg>mean</span>
+    <span class="it"><svg width="20" height="16" viewBox="0 0 20 16"><circle cx="10" cy="8" r="2.5" fill="var(--ink-2)" opacity=".5"/></svg>outlier</span>
+  </div>
+
+  <div class="f1-srcs" id="f1-srcs"></div>
+  <div class="f1-wrap" id="f1-wrap"></div>
+  <div class="f1-tablewrap" id="f1-tablewrap" hidden></div>
+  <p class="foot">Physical-unit emission factors by technology, EU27 + US, gCO₂eq/kWh. The input–output sources
+    <b>nxsut&nbsp;3.0</b> and <b>EX3h</b> (EXIOBASE Hybrid) are <b>live from nxbase</b> — one point per country × technology.
+    The literature (Electricity&nbsp;Maps, IPCC, NREL, Ecoinvent) is the article's supplementary distribution:
+    Citterio et al. (2026), <a href="https://doi.org/10.1007/s44498-026-00148-3">doi:10.1007/s44498-026-00148-3</a>.
+    Life-cycle axis capped at 2500&nbsp;gCO₂eq/kWh (outliers beyond drawn at the edge).</p>
+</div>
+
+<script>
+const F1 = __DATA__;
+(function(){
+  const root = document.currentScript.previousElementSibling;
+  const wrap = root.querySelector('#f1-wrap');
+  const tblwrap = root.querySelector('#f1-tablewrap');
+  const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const srcsEl = root.querySelector('#f1-srcs');
+  const state = {flow:"lifecycle", clean:"all", view:"chart", srcHidden:new Set()};
+  const NXBASE_SRC = new Set(["nxsut 3.0","EX3h"]);
+  const CAP = {direct:{all:1600, clean:120}, lifecycle:{all:2500, clean:320}};
+
+  function renderSrcs(){
+    const present=[...new Set(F1.records.filter(r=>r.flow===state.flow).map(r=>r.source))];
+    const chip=(s,cls)=>`<button class="f1-src${cls}" data-src="${esc(s)}" aria-pressed="${!state.srcHidden.has(s)}"><span class="dot"></span><span class="nm">${esc(s)}</span></button>`;
+    const nx=present.filter(s=>NXBASE_SRC.has(s)), lit=present.filter(s=>!NXBASE_SRC.has(s));
+    let h='';
+    if(nx.length){ h+=`<span class="f1-srclab">nxbase live</span>`+nx.map(s=>chip(s,'')).join(''); }
+    if(lit.length){ h+=`<span class="f1-srcdiv"></span><span class="f1-srclab">Literature</span>`+lit.map(s=>chip(s,' lit')).join(''); }
+    srcsEl.innerHTML=h;
+  }
+
+  function quantile(sorted, p){
+    const n=sorted.length, i=(n-1)*p, lo=Math.floor(i), hi=Math.ceil(i);
+    return sorted[lo] + (sorted[hi]-sorted[lo])*(i-lo);
+  }
+  function boxStats(vals){
+    const s=[...vals].sort((a,b)=>a-b), n=s.length;
+    const q1=quantile(s,.25), med=quantile(s,.5), q3=quantile(s,.75), iqr=q3-q1;
+    const mean=s.reduce((a,b)=>a+b,0)/n;
+    const loFence=q1-1.5*iqr, hiFence=q3+1.5*iqr;
+    const wlo=s.find(v=>v>=loFence), whi=[...s].reverse().find(v=>v<=hiFence);
+    const out=s.filter(v=>v<wlo || v>whi);
+    return {n,q1,med,q3,mean,wlo,whi,out,min:s[0],max:s[n-1]};
+  }
+
+  function viewRows(){
+    const recs=F1.records.filter(r=>r.flow===state.flow && (state.clean==='all' || r.clean) && !state.srcHidden.has(r.source));
+    const byT={};
+    recs.forEach(r=>{ (byT[r.tech] ||= {tech:r.tech, clean:r.clean, vals:[]}).vals.push(r.value); });
+    const rows=Object.values(byT).filter(o=>o.vals.length>=3);
+    rows.forEach(o=> o.st=boxStats(o.vals));
+    rows.sort((a,b)=> b.st.med - a.st.med);
+    return rows;
+  }
+
+  function render(){
+    root.querySelectorAll('#f1-flow button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.flow===state.flow));
+    root.querySelectorAll('#f1-clean button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.clean===state.clean));
+    renderSrcs();
+    const rows=viewRows();
+    if(!rows.length){ wrap.innerHTML=`<p class="f1-note">No data — enable a source or change the view.</p>`; renderTable(rows); return; }
+
+    const M={t:14,r:20,b:44,l:150}, rowH=Math.max(30, Math.min(52, Math.floor(560/rows.length))), W=880;
+    const H=M.t+rows.length*rowH+M.b;
+    const dataMax=rows.reduce((m,o)=>Math.max(m,o.st.whi),0);
+    const xmax=Math.min(CAP[state.flow][state.clean], Math.max(60, Math.ceil(dataMax/50)*50)) || 100;
+    const x=v=> M.l + Math.min(v,xmax)/xmax*(W-M.l-M.r);
+    const yc=i=> M.t+i*rowH+rowH/2;
+    const step= xmax<=150?25 : xmax<=400?50 : xmax<=1200?200 : 500;
+
+    let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(state.flow)} emission factors by technology">`;
+    s+=`<g class="f1-grid">`;
+    for(let v=0; v<=xmax; v+=step) s+=`<line x1="${x(v)}" y1="${M.t-2}" x2="${x(v)}" y2="${H-M.b+4}"/>`;
+    s+=`</g><g class="f1-axis">`;
+    for(let v=0; v<=xmax; v+=step) s+=`<text x="${x(v)}" y="${H-M.b+18}" text-anchor="middle">${v}</text>`;
+    s+=`<text class="f1-xtitle" x="${(M.l+W-M.r)/2}" y="${H-M.b+34}" text-anchor="middle">${state.flow==='direct'?'Direct':'Life-cycle'} emission factor — gCO₂eq/kWh</text>`;
+    s+=`</g>`;
+    const bh=Math.max(9, Math.min(20, rowH*0.42));
+    rows.forEach((o,i)=>{
+      const y=yc(i), cls=o.clean?'lowc':'foss', st=o.st;
+      s+=`<g class="f1-row"><rect class="f1-rowbg" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}"/>`;
+      s+=`<text class="f1-ylab" x="${M.l-10}" y="${y+4}" text-anchor="end">${esc(o.tech)}</text>`;
+      // whisker
+      s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y}" x2="${x(st.whi)}" y2="${y}"/>`;
+      s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y-bh*0.32}" x2="${x(st.wlo)}" y2="${y+bh*0.32}"/>`;
+      s+=`<line class="f1-wk ${cls}" x1="${x(st.whi)}" y1="${y-bh*0.32}" x2="${x(st.whi)}" y2="${y+bh*0.32}"/>`;
+      // box
+      s+=`<rect class="f1-box ${cls}" x="${x(st.q1)}" y="${y-bh/2}" width="${Math.max(0.5,x(st.q3)-x(st.q1))}" height="${bh}" rx="1.5"/>`;
+      // mean (dashed) + median (solid)
+      s+=`<line class="f1-mean ${cls}" x1="${x(st.mean)}" y1="${y-bh/2}" x2="${x(st.mean)}" y2="${y+bh/2}"/>`;
+      s+=`<line class="f1-med ${cls}" x1="${x(st.med)}" y1="${y-bh/2-1}" x2="${x(st.med)}" y2="${y+bh/2+1}"/>`;
+      // outliers (clamped to axis)
+      st.out.forEach(v=>{ s+=`<circle class="f1-out ${cls}" cx="${x(v).toFixed(1)}" cy="${y}" r="2.6"/>`; });
+      // hover hit
+      s+=`<rect class="f1-hit" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}" data-t="${esc(o.tech)}" data-n="${st.n}" data-med="${st.med.toFixed(1)}" data-q1="${st.q1.toFixed(1)}" data-q3="${st.q3.toFixed(1)}" data-mean="${st.mean.toFixed(1)}" data-lo="${st.min.toFixed(1)}" data-hi="${st.max.toFixed(1)}"/>`;
+      s+=`</g>`;
+    });
+    s+=`</svg>`;
+    wrap.innerHTML=s;
+    renderTable(rows);
+  }
+
+  function renderTable(rows){
+    let t=`<table class="f1-tab"><thead><tr><th>Technology</th><th>n</th><th>Median</th><th>Q1</th><th>Q3</th><th>Mean</th><th>Min</th><th>Max</th></tr></thead><tbody>`;
+    rows.forEach(o=>{ const st=o.st;
+      t+=`<tr><td>${esc(o.tech)}</td><td>${st.n}</td><td>${st.med.toFixed(1)}</td><td>${st.q1.toFixed(1)}</td><td>${st.q3.toFixed(1)}</td><td>${st.mean.toFixed(1)}</td><td>${st.min.toFixed(1)}</td><td>${st.max.toFixed(1)}</td></tr>`;
+    });
+    t+=`</tbody></table>`;
+    tblwrap.innerHTML=t;
+  }
+
+  const tt=document.createElement('div'); tt.className='f1-tt'; tt.hidden=true; root.appendChild(tt);
+  wrap.addEventListener('pointermove', e=>{
+    const h=e.target.closest('.f1-hit'); if(!h){ tt.hidden=true; return; }
+    tt.innerHTML=`<b>${esc(h.dataset.t)}</b> · ${h.dataset.n} datapoints<br><span class="v">median ${h.dataset.med}</span> gCO₂eq/kWh<br><span class="r">IQR ${h.dataset.q1}–${h.dataset.q3} · mean ${h.dataset.mean} · range ${h.dataset.lo}–${h.dataset.hi}</span>`;
+    tt.hidden=false;
+    const pad=14; let lx=e.clientX+pad, ly=e.clientY+pad, bb=tt.getBoundingClientRect();
+    if(lx+bb.width>innerWidth-8) lx=e.clientX-bb.width-pad;
+    if(ly+bb.height>innerHeight-8) ly=e.clientY-bb.height-pad;
+    tt.style.left=lx+'px'; tt.style.top=ly+'px';
+  });
+  wrap.addEventListener('pointerleave', ()=>{ tt.hidden=true; });
+
+  root.querySelectorAll('#f1-flow button').forEach(b=> b.addEventListener('click', ()=>{ state.flow=b.dataset.flow; render(); }));
+  root.querySelectorAll('#f1-clean button').forEach(b=> b.addEventListener('click', ()=>{ state.clean=b.dataset.clean; render(); }));
+  srcsEl.addEventListener('click', e=>{ const b=e.target.closest('.f1-src'); if(!b) return; const s=b.dataset.src; if(state.srcHidden.has(s)) state.srcHidden.delete(s); else state.srcHidden.add(s); render(); });
+  root.querySelectorAll('#f1-view button').forEach(b=> b.addEventListener('click', ()=>{
+    state.view=b.dataset.view;
+    root.querySelectorAll('#f1-view button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); });
+    wrap.hidden=state.view!=='chart'; tblwrap.hidden=state.view!=='table';
+  }));
+  const fsBtn=root.querySelector('#f1-fs');
+  fsBtn.addEventListener('click', ()=>{ if(document.fullscreenElement===root) document.exitFullscreen(); else if(root.requestFullscreen) root.requestFullscreen().catch(()=>{}); });
+  document.addEventListener('fullscreenchange', ()=>{ fsBtn.querySelector('span').textContent = document.fullscreenElement===root ? 'Exit full screen' : 'Full screen'; });
+
+  render();
+})();
+</script>

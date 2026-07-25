@@ -77,6 +77,12 @@
   .f2-mk{fill:none; stroke-width:1.8}
   .f2-mk.mono{stroke:var(--mono)} .f2-mk.phys{stroke:var(--phys)}
   .f2-hit{fill:transparent; cursor:pointer}
+  .f2-bx{stroke-width:1.5}
+  .f2-bx.mono{stroke:var(--mono); fill:color-mix(in srgb, var(--mono) 16%, transparent)}
+  .f2-bx.phys{stroke:var(--phys); fill:color-mix(in srgb, var(--phys) 16%, transparent)}
+  .f2-bwk{stroke-width:1.3} .f2-bwk.mono{stroke:var(--mono)} .f2-bwk.phys{stroke:var(--phys)}
+  .f2-bmed{stroke-width:2.2} .f2-bmed.mono{stroke:var(--mono)} .f2-bmed.phys{stroke:var(--phys)}
+  .f2-bout{opacity:.5} .f2-bout.mono{fill:var(--mono)} .f2-bout.phys{fill:var(--phys)}
   .f2-row:hover .f2-rowbg{fill:var(--ink); opacity:.045}
   .f2-rowbg{fill:transparent}
   .f2-note{font-size:.76rem; color:var(--muted); padding:10px 2px}
@@ -119,6 +125,11 @@
       <button data-method="IO" role="button" aria-pressed="true">IO</button>
       <button data-method="LCA" role="button" aria-pressed="true">LCA</button>
       <button data-method="other" role="button" aria-pressed="true">Other</button>
+    </div>
+    <div class="f2-seg" id="f2-mode" role="group" aria-label="Display mode">
+      <span class="lab">Show</span>
+      <button data-mode="points" role="button" aria-pressed="true">Datapoints</button>
+      <button data-mode="box" role="button" aria-pressed="false">Boxplots</button>
     </div>
     <div class="f2-spacer"></div>
     <div class="f2-seg" id="f2-view" role="tablist">
@@ -181,7 +192,7 @@ const F2 = __DATA__;
   const disp = s => DISPLAY[s] || s;
   const methodOn = src => state.methods.has(METHOD[src] || "other");
 
-  const state = {flow:"lifecycle", year:2017, view:"chart", hidden:new Set(),
+  const state = {flow:"lifecycle", year:2017, view:"chart", mode:"points", hidden:new Set(),
     countries:keyC(), methods:new Set(METHODS)};
 
   function marker(shape, cx, cy, r, cls){
@@ -206,6 +217,13 @@ const F2 = __DATA__;
   }
 
   function median(a){ const s=[...a].sort((x,y)=>x-y); const n=s.length; return n? (n%2? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2) : 0; }
+  function quantile(s,p){ const n=s.length, i=(n-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return s[lo]+(s[hi]-s[lo])*(i-lo); }
+  function boxStats(vals){
+    const s=[...vals].sort((a,b)=>a-b), n=s.length;
+    const q1=quantile(s,.25), med=quantile(s,.5), q3=quantile(s,.75), iqr=q3-q1;
+    const wlo=s.find(v=>v>=q1-1.5*iqr), whi=[...s].reverse().find(v=>v<=q3+1.5*iqr);
+    return {n,q1,med,q3,wlo,whi,out:s.filter(v=>v<wlo||v>whi),min:s[0],max:s[n-1]};
+  }
 
   function viewData(){
     const recs = F2.records.filter(r=>r.flow===state.flow && r.year===state.year && state.countries.has(r.country) && methodOn(r.source));
@@ -246,6 +264,7 @@ const F2 = __DATA__;
     root.querySelectorAll('#f2-flow button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.flow===state.flow));
     root.querySelectorAll('#f2-year button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.year)===String(state.year)));
     root.querySelectorAll('#f2-method button').forEach(b=> b.setAttribute('aria-pressed', state.methods.has(b.dataset.method)));
+    root.querySelectorAll('#f2-mode button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.mode===state.mode));
     updateCountryUI();
 
     const rows = viewData();
@@ -292,11 +311,29 @@ const F2 = __DATA__;
       const y=yc(i);
       s+=`<g class="f2-row"><rect class="f2-rowbg" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}"/>`;
       s+=`<text class="f2-ylab" x="${M.l-10}" y="${y+4}" text-anchor="end">${esc(o.country)}</text>`;
-      o.pts.filter(vis).forEach(pt=>{
-        const cx=x(pt.value), cls=TYPECLS[pt.type];
-        s+=marker(SHAPE[pt.source]||'circle', cx, y, r, cls);
-        s+=`<circle class="f2-hit" cx="${cx.toFixed(1)}" cy="${y}" r="11" data-c="${esc(pt.country)}" data-s="${esc(pt.source)}" data-t="${pt.type}" data-v="${pt.value}"/>`;
-      });
+      if(state.mode==='box'){
+        ['Monetary','Physical'].forEach((tp,ti)=>{
+          const vals=o.pts.filter(vis).filter(p=>p.type===tp).map(p=>p.value);
+          if(!vals.length) return;
+          const cls=TYPECLS[tp], oy=y+(ti===0?-1:1)*rowH*0.17, bh=Math.max(6, rowH*0.24);
+          if(vals.length<3){ vals.forEach(v=> s+=`<circle class="f2-bout ${cls}" cx="${x(v).toFixed(1)}" cy="${oy}" r="3"/>`); }
+          else{
+            const st=boxStats(vals);
+            s+=`<line class="f2-bwk ${cls}" x1="${x(st.wlo)}" y1="${oy}" x2="${x(st.whi)}" y2="${oy}"/>`;
+            s+=`<rect class="f2-bx ${cls}" x="${x(st.q1)}" y="${(oy-bh/2).toFixed(1)}" width="${Math.max(0.5,x(st.q3)-x(st.q1)).toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5"/>`;
+            s+=`<line class="f2-bmed ${cls}" x1="${x(st.med)}" y1="${(oy-bh/2-1).toFixed(1)}" x2="${x(st.med)}" y2="${(oy+bh/2+1).toFixed(1)}"/>`;
+            st.out.forEach(v=> s+=`<circle class="f2-bout ${cls}" cx="${x(v).toFixed(1)}" cy="${oy}" r="2.4"/>`);
+          }
+          const st2=vals.length>=3?boxStats(vals):null, mn=Math.min(...vals), mx=Math.max(...vals);
+          s+=`<rect class="f2-hit" x="0" y="${(oy-rowH*0.17).toFixed(1)}" width="${W}" height="${(rowH*0.34).toFixed(1)}" data-box="1" data-c="${esc(o.country)}" data-t="${tp}" data-n="${vals.length}" data-med="${(st2?st2.med:vals[0]).toFixed(1)}" data-q1="${st2?st2.q1.toFixed(1):''}" data-q3="${st2?st2.q3.toFixed(1):''}" data-lo="${mn.toFixed(1)}" data-hi="${mx.toFixed(1)}"/>`;
+        });
+      } else {
+        o.pts.filter(vis).forEach(pt=>{
+          const cx=x(pt.value), cls=TYPECLS[pt.type];
+          s+=marker(SHAPE[pt.source]||'circle', cx, y, r, cls);
+          s+=`<circle class="f2-hit" cx="${cx.toFixed(1)}" cy="${y}" r="11" data-c="${esc(pt.country)}" data-s="${esc(pt.source)}" data-t="${pt.type}" data-v="${pt.value}"/>`;
+        });
+      }
       s+=`</g>`;
     });
     s+=`</svg>`;
@@ -325,8 +362,13 @@ const F2 = __DATA__;
   wrap.addEventListener('pointermove', e=>{
     const h=e.target.closest('.f2-hit');
     if(!h){ tt.hidden=true; return; }
-    const tlab=h.dataset.t==='Monetary'?'natively monetary · '+(METHOD[h.dataset.s]||'other')+' (converted via prices)':'natively physical · '+(METHOD[h.dataset.s]||'other');
-    tt.innerHTML=`<b>${esc(disp(h.dataset.s))}</b><br>${esc(h.dataset.c)}<br><span class="v">${h.dataset.v}</span> gCO₂eq/kWh<br><span style="opacity:.72">${tlab}</span>`;
+    if(h.dataset.box){
+      const q=h.dataset.q1?` · IQR ${h.dataset.q1}–${h.dataset.q3}`:'';
+      tt.innerHTML=`<b>${esc(h.dataset.c)}</b> · ${h.dataset.t==='Monetary'?'monetary':'physical'}<br><span class="v">median ${h.dataset.med}</span> gCO₂eq/kWh<br><span style="opacity:.72">${h.dataset.n} datapoint${h.dataset.n==='1'?'':'s'}${q} · range ${h.dataset.lo}–${h.dataset.hi}</span>`;
+    } else {
+      const tlab=h.dataset.t==='Monetary'?'natively monetary · '+(METHOD[h.dataset.s]||'other')+' (converted via prices)':'natively physical · '+(METHOD[h.dataset.s]||'other');
+      tt.innerHTML=`<b>${esc(disp(h.dataset.s))}</b><br>${esc(h.dataset.c)}<br><span class="v">${h.dataset.v}</span> gCO₂eq/kWh<br><span style="opacity:.72">${tlab}</span>`;
+    }
     tt.hidden=false;
     const pad=14; let lx=e.clientX+pad, ly=e.clientY+pad, bb=tt.getBoundingClientRect();
     if(lx+bb.width>innerWidth-8) lx=e.clientX-bb.width-pad;
@@ -342,6 +384,7 @@ const F2 = __DATA__;
     if(state.methods.has(m)) state.methods.delete(m); else state.methods.add(m);
     render();
   }));
+  root.querySelectorAll('#f2-mode button').forEach(b=> b.addEventListener('click', ()=>{ state.mode=b.dataset.mode; render(); }));
   root.querySelectorAll('#f2-view button').forEach(b=> b.addEventListener('click', ()=>{
     state.view=b.dataset.view;
     root.querySelectorAll('#f2-view button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); });

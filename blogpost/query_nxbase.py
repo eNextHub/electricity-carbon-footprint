@@ -47,16 +47,19 @@ SOURCES: dict[str, tuple[str, str, dict[str, str]]] = {
             {"direct": "Intensity", "lifecycle": "Footprint"}),
     "EMBER": ("EMBER Yearly Electricity Data (CO2 intensity) 2025", "Physical", {"lifecycle": "Intensity"}),
     "Egrid": ("eGRID — US electricity GHG intensity (Citterio elaborated)", "Physical", {"direct": "Intensity"}),
+    "EMAPS": ("Electricity Maps — electricity GHG EF (Citterio elaborated)", "Physical",
+              {"direct": "Intensity", "lifecycle": "Footprint"}),
+    "EORA": ("Eora26 — electricity GHG EF (Citterio elaborated)", "Monetary",
+             {"direct": "Intensity", "lifecycle": "Footprint"}),
+    "GLORIA": ("GLORIA — electricity GHG footprint (Citterio elaborated)", "Monetary",
+               {"lifecycle": "Footprint"}),
 }
 
 # Native monetary IO sources — converted to gCO2eq/kWh via the price context here.
+# (EMERGING stays here until its proper from_mario ingestion.)
 NATIVE_SOURCES: dict[str, tuple[str, str, dict[str, str]]] = {
     "EMERGING": ("EMERGING — electricity GHG EF, native monetary (Citterio)", "Monetary",
                  {"direct": "Intensity", "lifecycle": "Footprint"}),
-    "EORA": ("Eora26 — electricity GHG EF, native monetary (Citterio)", "Monetary",
-             {"direct": "Intensity", "lifecycle": "Footprint"}),
-    "GLORIA": ("GLORIA — electricity GHG footprint, native monetary (Citterio)", "Monetary",
-               {"lifecycle": "Footprint"}),
 }
 
 YEARS = [2017, 2023]

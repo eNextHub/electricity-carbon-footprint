@@ -109,6 +109,10 @@
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 6V2.5H6M14 6V2.5h-3.5M2.5 10v3.5H6M14 10v3.5h-3.5"/></svg>
       <span>Full screen</span>
     </button>
+    <button class="f1-fs" id="f1-dl" type="button" aria-label="Download chart as JPG" title="Download as JPG (current filters)">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 2v7.5M5 6.5 8 9.5l3-3M3 13.5h10"/></svg>
+      <span>JPG</span>
+    </button>
   </div>
 
   <div class="f1-legend">
@@ -287,6 +291,70 @@ const F1 = __DATA__;
   const fsBtn=root.querySelector('#f1-fs');
   fsBtn.addEventListener('click', ()=>{ if(document.fullscreenElement===root) document.exitFullscreen(); else if(root.requestFullscreen) root.requestFullscreen().catch(()=>{}); });
   document.addEventListener('fullscreenchange', ()=>{ fsBtn.querySelector('span').textContent = document.fullscreenElement===root ? 'Exit full screen' : 'Full screen'; });
+
+  // ---- Download the current view as a JPG (reflects the active filters) ----
+  function _inlineStyles(src, dst){
+    const cs=getComputedStyle(src);
+    const P=['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','color','font-family','font-size','font-weight','text-anchor','dominant-baseline'];
+    let st=''; for(const p of P){ const v=cs.getPropertyValue(p); if(v) st+=p+':'+v+';'; }
+    dst.setAttribute('style', st);
+    const a=src.children, b=dst.children;
+    for(let i=0;i<a.length;i++) _inlineStyles(a[i], b[i]);
+  }
+  function _bgOf(el){
+    for(let n=el; n; n=n.parentElement){ const c=getComputedStyle(n).backgroundColor; if(c && c!=='rgba(0, 0, 0, 0)' && c!=='transparent') return c; }
+    return matchMedia('(prefers-color-scheme: dark)').matches ? '#111417' : '#ffffff';
+  }
+  function _inlinedClone(el){ const c=el.cloneNode(true); _inlineStyles(el, c); return c; }
+  function _glyphW(g){ const ow=+g.getAttribute('width')||16, oh=+g.getAttribute('height')||16; return Math.round(15*ow/oh); }
+  function _rasterize(svgStr, W, H, filename){
+    const url=URL.createObjectURL(new Blob([svgStr],{type:'image/svg+xml;charset=utf-8'}));
+    const img=new Image();
+    img.onload=()=>{
+      const scale=Math.max(2, Math.min(4, 1800/W));
+      const cv=document.createElement('canvas'); cv.width=Math.round(W*scale); cv.height=Math.round(H*scale);
+      const cx=cv.getContext('2d'); cx.drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url);
+      cv.toBlob(bl=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }, 'image/jpeg', 0.95);
+    };
+    img.onerror=()=>URL.revokeObjectURL(url);
+    img.src=url;
+  }
+  function _composeAndDownload(items, filename){
+    const plot=wrap.querySelector('svg.plot'); if(!plot) return;
+    const vb=plot.viewBox.baseVal, W=Math.round(vb.width||900), H=Math.round(vb.height||600);
+    const ink=getComputedStyle(root).color||'#111', bg=_bgOf(root), PAD=16, FS=13, ROWH=22, GAP=16;
+    const title=(root.querySelector('h3')?.textContent||'').trim(), TITLE_H=title?30:0;
+    let lx=PAD, rows=1, parts=[];
+    items.forEach(it=>{
+      const gw=it.glyph?_glyphW(it.glyph):0, sw=it.swatch?16:0, tw=it.text.length*6.7 + (gw?gw+4:0) + sw;
+      if((it.head && lx>PAD) || (lx+tw>W-PAD && lx>PAD)){ rows++; lx=PAD; }
+      const y=(rows-1)*ROWH; let px=lx;
+      if(it.glyph){ const g=it.glyph; g.setAttribute('x',px); g.setAttribute('y',y+3); g.setAttribute('width',gw); g.setAttribute('height',15); parts.push(g.outerHTML); px+=gw+4; }
+      if(it.swatch){ parts.push(`<rect x="${px}" y="${y+3}" width="12" height="12" rx="2" fill="${it.swatch}"/>`); px+=16; }
+      parts.push(`<text x="${px}" y="${y+13}" font-size="${FS}" font-weight="${it.head?'600':'400'}" fill="${it.head&&it.color?it.color:ink}" font-family="system-ui,-apple-system,sans-serif">${esc(it.text)}</text>`);
+      lx=px + it.text.length*6.7 + GAP;
+    });
+    const legH=rows*ROWH+6, totalH=TITLE_H+H+legH+PAD;
+    const pc=_inlinedClone(plot); pc.setAttribute('x',0); pc.setAttribute('y',TITLE_H); pc.setAttribute('width',W); pc.setAttribute('height',H); pc.removeAttribute('style');
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${totalH}" viewBox="0 0 ${W} ${totalH}"><rect width="${W}" height="${totalH}" fill="${bg}"/>`
+      + (title?`<text x="${PAD}" y="21" font-size="17" font-weight="600" fill="${ink}" font-family="system-ui,-apple-system,sans-serif">${esc(title)}</text>`:'')
+      + pc.outerHTML + `<g transform="translate(0,${TITLE_H+H+4})">${parts.join('')}</g></svg>`;
+    _rasterize(svg, W, totalH, filename);
+  }
+  function _f1LegendItems(){
+    const items=[];
+    root.querySelectorAll('.f1-legend .it').forEach(it=>{
+      const sw=it.querySelector('.sw'), g=it.querySelector('svg'), label=it.textContent.trim();
+      if(sw) items.push({text:label, swatch:getComputedStyle(sw).backgroundColor});
+      else items.push({text:label, glyph:g?_inlinedClone(g):null});
+    });
+    const srcs=[...root.querySelectorAll('#f1-srcs .f1-src')].filter(b=>b.getAttribute('aria-pressed')!=='false').map(b=>b.dataset.src);
+    if(srcs.length) items.push({text:'Sources: '+srcs.join(', '), head:true});
+    return items;
+  }
+  root.querySelector('#f1-dl').addEventListener('click', ()=>{
+    _composeAndDownload(_f1LegendItems(), `electricity-by-technology_${state.flow}_${state.clean}.jpg`);
+  });
 
   render();
 })();

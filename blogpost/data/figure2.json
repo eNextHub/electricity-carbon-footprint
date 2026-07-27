@@ -5847,6 +5847,231 @@
       "source": "nxsut 3.0",
       "type": "Physical",
       "flow": "lifecycle",
+      "year": 2017,
+      "value": 219.3
+    },
+    {
+      "country": "Belgium",
+      "iso": "BE",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 221.0
+    },
+    {
+      "country": "Bulgaria",
+      "iso": "BG",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 655.6
+    },
+    {
+      "country": "Czechia",
+      "iso": "CZ",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 715.6
+    },
+    {
+      "country": "Germany",
+      "iso": "DE",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 455.2
+    },
+    {
+      "country": "Denmark",
+      "iso": "DK",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 243.1
+    },
+    {
+      "country": "Estonia",
+      "iso": "EE",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 683.4
+    },
+    {
+      "country": "Spain",
+      "iso": "ES",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 358.4
+    },
+    {
+      "country": "Finland",
+      "iso": "FI",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 182.0
+    },
+    {
+      "country": "France",
+      "iso": "FR",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 123.1
+    },
+    {
+      "country": "Greece",
+      "iso": "GR",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 678.0
+    },
+    {
+      "country": "Croatia",
+      "iso": "HR",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 302.3
+    },
+    {
+      "country": "Hungary",
+      "iso": "HU",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 305.1
+    },
+    {
+      "country": "Ireland",
+      "iso": "IE",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 449.4
+    },
+    {
+      "country": "Italy",
+      "iso": "IT",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 411.7
+    },
+    {
+      "country": "Lithuania",
+      "iso": "LT",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 288.5
+    },
+    {
+      "country": "Latvia",
+      "iso": "LV",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 405.0
+    },
+    {
+      "country": "Netherlands",
+      "iso": "NL",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 486.5
+    },
+    {
+      "country": "Poland",
+      "iso": "PL",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 833.8
+    },
+    {
+      "country": "Portugal",
+      "iso": "PT",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 465.6
+    },
+    {
+      "country": "Romania",
+      "iso": "RO",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 480.5
+    },
+    {
+      "country": "Sweden",
+      "iso": "SE",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 25.8
+    },
+    {
+      "country": "Slovenia",
+      "iso": "SI",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 351.0
+    },
+    {
+      "country": "Slovakia",
+      "iso": "SK",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 426.9
+    },
+    {
+      "country": "United States",
+      "iso": "US",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
+      "year": 2017,
+      "value": 485.6
+    },
+    {
+      "country": "Austria",
+      "iso": "AT",
+      "source": "nxsut 3.0",
+      "type": "Physical",
+      "flow": "lifecycle",
       "year": 2023,
       "value": 205.7
     },

@@ -111,8 +111,8 @@
     </div>
     <div class="f2-seg" id="f2-year" role="group" aria-label="Year">
       <span class="lab">Year</span>
-      <button data-year="2017" role="button" aria-pressed="true">2017</button>
-      <button data-year="2023" role="button" aria-pressed="false">2023</button>
+      <button data-year="2017" role="button" aria-pressed="false">2017</button>
+      <button data-year="2023" role="button" aria-pressed="true">2023</button>
     </div>
     <div class="f2-seg" id="f2-method" role="group" aria-label="Methodology">
       <span class="lab">Method</span>
@@ -181,7 +181,7 @@ const F2 = {"records": [{"country": "Austria", "iso": "AT", "source": "GTAP", "t
   const disp = s => DISPLAY[s] || s;
   const methodOn = src => state.methods.has(METHOD[src] || "other");
 
-  const state = {flow:"lifecycle", year:2017, view:"chart", hidden:new Set(),
+  const state = {flow:"lifecycle", year:2023, view:"chart", hidden:new Set(),
     countries:keyC(), methods:new Set(METHODS)};
 
   function marker(shape, cx, cy, r, cls){

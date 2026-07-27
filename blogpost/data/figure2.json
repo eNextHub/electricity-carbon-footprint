@@ -3144,7 +3144,7 @@
     {
       "country": "Austria",
       "iso": "AT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3153,7 +3153,7 @@
     {
       "country": "Belgium",
       "iso": "BE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3162,7 +3162,7 @@
     {
       "country": "Bulgaria",
       "iso": "BG",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3171,7 +3171,7 @@
     {
       "country": "Croatia",
       "iso": "HR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3180,7 +3180,7 @@
     {
       "country": "Czechia",
       "iso": "CZ",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3189,7 +3189,7 @@
     {
       "country": "Denmark",
       "iso": "DK",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3198,7 +3198,7 @@
     {
       "country": "Estonia",
       "iso": "EE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3207,7 +3207,7 @@
     {
       "country": "Finland",
       "iso": "FI",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3216,7 +3216,7 @@
     {
       "country": "France",
       "iso": "FR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3225,7 +3225,7 @@
     {
       "country": "Germany",
       "iso": "DE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3234,7 +3234,7 @@
     {
       "country": "Greece",
       "iso": "GR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3243,7 +3243,7 @@
     {
       "country": "Hungary",
       "iso": "HU",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3252,7 +3252,7 @@
     {
       "country": "Ireland",
       "iso": "IE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3261,7 +3261,7 @@
     {
       "country": "Italy",
       "iso": "IT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3270,7 +3270,7 @@
     {
       "country": "Latvia",
       "iso": "LV",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3279,7 +3279,7 @@
     {
       "country": "Lithuania",
       "iso": "LT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3288,7 +3288,7 @@
     {
       "country": "Netherlands",
       "iso": "NL",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3297,7 +3297,7 @@
     {
       "country": "Poland",
       "iso": "PL",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3306,7 +3306,7 @@
     {
       "country": "Portugal",
       "iso": "PT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3315,7 +3315,7 @@
     {
       "country": "Romania",
       "iso": "RO",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3324,7 +3324,7 @@
     {
       "country": "Slovakia",
       "iso": "SK",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3333,7 +3333,7 @@
     {
       "country": "Slovenia",
       "iso": "SI",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3342,7 +3342,7 @@
     {
       "country": "Spain",
       "iso": "ES",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3351,7 +3351,7 @@
     {
       "country": "Sweden",
       "iso": "SE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3360,7 +3360,7 @@
     {
       "country": "United States",
       "iso": "US",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2017,
@@ -3369,7 +3369,7 @@
     {
       "country": "Austria",
       "iso": "AT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3378,7 +3378,7 @@
     {
       "country": "Belgium",
       "iso": "BE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3387,7 +3387,7 @@
     {
       "country": "Bulgaria",
       "iso": "BG",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3396,7 +3396,7 @@
     {
       "country": "Croatia",
       "iso": "HR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3405,7 +3405,7 @@
     {
       "country": "Czechia",
       "iso": "CZ",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3414,7 +3414,7 @@
     {
       "country": "Denmark",
       "iso": "DK",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3423,7 +3423,7 @@
     {
       "country": "Estonia",
       "iso": "EE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3432,7 +3432,7 @@
     {
       "country": "Finland",
       "iso": "FI",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3441,7 +3441,7 @@
     {
       "country": "France",
       "iso": "FR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3450,7 +3450,7 @@
     {
       "country": "Germany",
       "iso": "DE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3459,7 +3459,7 @@
     {
       "country": "Greece",
       "iso": "GR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3468,7 +3468,7 @@
     {
       "country": "Hungary",
       "iso": "HU",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3477,7 +3477,7 @@
     {
       "country": "Ireland",
       "iso": "IE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3486,7 +3486,7 @@
     {
       "country": "Italy",
       "iso": "IT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3495,7 +3495,7 @@
     {
       "country": "Latvia",
       "iso": "LV",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3504,7 +3504,7 @@
     {
       "country": "Lithuania",
       "iso": "LT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3513,7 +3513,7 @@
     {
       "country": "Netherlands",
       "iso": "NL",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3522,7 +3522,7 @@
     {
       "country": "Poland",
       "iso": "PL",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3531,7 +3531,7 @@
     {
       "country": "Portugal",
       "iso": "PT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3540,7 +3540,7 @@
     {
       "country": "Romania",
       "iso": "RO",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3549,7 +3549,7 @@
     {
       "country": "Slovakia",
       "iso": "SK",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3558,7 +3558,7 @@
     {
       "country": "Slovenia",
       "iso": "SI",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3567,7 +3567,7 @@
     {
       "country": "Spain",
       "iso": "ES",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3576,7 +3576,7 @@
     {
       "country": "Sweden",
       "iso": "SE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3585,7 +3585,7 @@
     {
       "country": "United States",
       "iso": "US",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "direct",
       "year": 2023,
@@ -3594,7 +3594,7 @@
     {
       "country": "Austria",
       "iso": "AT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3603,7 +3603,7 @@
     {
       "country": "Belgium",
       "iso": "BE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3612,7 +3612,7 @@
     {
       "country": "Bulgaria",
       "iso": "BG",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3621,7 +3621,7 @@
     {
       "country": "Croatia",
       "iso": "HR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3630,7 +3630,7 @@
     {
       "country": "Czechia",
       "iso": "CZ",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3639,7 +3639,7 @@
     {
       "country": "Denmark",
       "iso": "DK",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3648,7 +3648,7 @@
     {
       "country": "Estonia",
       "iso": "EE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3657,7 +3657,7 @@
     {
       "country": "Finland",
       "iso": "FI",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3666,7 +3666,7 @@
     {
       "country": "France",
       "iso": "FR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3675,7 +3675,7 @@
     {
       "country": "Germany",
       "iso": "DE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3684,7 +3684,7 @@
     {
       "country": "Greece",
       "iso": "GR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3693,7 +3693,7 @@
     {
       "country": "Hungary",
       "iso": "HU",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3702,7 +3702,7 @@
     {
       "country": "Ireland",
       "iso": "IE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3711,7 +3711,7 @@
     {
       "country": "Italy",
       "iso": "IT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3720,7 +3720,7 @@
     {
       "country": "Latvia",
       "iso": "LV",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3729,7 +3729,7 @@
     {
       "country": "Lithuania",
       "iso": "LT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3738,7 +3738,7 @@
     {
       "country": "Netherlands",
       "iso": "NL",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3747,7 +3747,7 @@
     {
       "country": "Poland",
       "iso": "PL",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3756,7 +3756,7 @@
     {
       "country": "Portugal",
       "iso": "PT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3765,7 +3765,7 @@
     {
       "country": "Romania",
       "iso": "RO",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3774,7 +3774,7 @@
     {
       "country": "Slovakia",
       "iso": "SK",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3783,7 +3783,7 @@
     {
       "country": "Slovenia",
       "iso": "SI",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3792,7 +3792,7 @@
     {
       "country": "Spain",
       "iso": "ES",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3801,7 +3801,7 @@
     {
       "country": "Sweden",
       "iso": "SE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3810,7 +3810,7 @@
     {
       "country": "United States",
       "iso": "US",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2017,
@@ -3819,7 +3819,7 @@
     {
       "country": "Austria",
       "iso": "AT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3828,7 +3828,7 @@
     {
       "country": "Belgium",
       "iso": "BE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3837,7 +3837,7 @@
     {
       "country": "Bulgaria",
       "iso": "BG",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3846,7 +3846,7 @@
     {
       "country": "Croatia",
       "iso": "HR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3855,7 +3855,7 @@
     {
       "country": "Czechia",
       "iso": "CZ",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3864,7 +3864,7 @@
     {
       "country": "Denmark",
       "iso": "DK",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3873,7 +3873,7 @@
     {
       "country": "Estonia",
       "iso": "EE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3882,7 +3882,7 @@
     {
       "country": "Finland",
       "iso": "FI",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3891,7 +3891,7 @@
     {
       "country": "France",
       "iso": "FR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3900,7 +3900,7 @@
     {
       "country": "Germany",
       "iso": "DE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3909,7 +3909,7 @@
     {
       "country": "Greece",
       "iso": "GR",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3918,7 +3918,7 @@
     {
       "country": "Hungary",
       "iso": "HU",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3927,7 +3927,7 @@
     {
       "country": "Ireland",
       "iso": "IE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3936,7 +3936,7 @@
     {
       "country": "Italy",
       "iso": "IT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3945,7 +3945,7 @@
     {
       "country": "Latvia",
       "iso": "LV",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3954,7 +3954,7 @@
     {
       "country": "Lithuania",
       "iso": "LT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3963,7 +3963,7 @@
     {
       "country": "Netherlands",
       "iso": "NL",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3972,7 +3972,7 @@
     {
       "country": "Poland",
       "iso": "PL",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3981,7 +3981,7 @@
     {
       "country": "Portugal",
       "iso": "PT",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3990,7 +3990,7 @@
     {
       "country": "Romania",
       "iso": "RO",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -3999,7 +3999,7 @@
     {
       "country": "Slovakia",
       "iso": "SK",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -4008,7 +4008,7 @@
     {
       "country": "Slovenia",
       "iso": "SI",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -4017,7 +4017,7 @@
     {
       "country": "Spain",
       "iso": "ES",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -4026,7 +4026,7 @@
     {
       "country": "Sweden",
       "iso": "SE",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -4035,7 +4035,7 @@
     {
       "country": "United States",
       "iso": "US",
-      "source": "EMAPS",
+      "source": "Electricity Maps",
       "type": "Physical",
       "flow": "lifecycle",
       "year": 2023,
@@ -6101,7 +6101,7 @@
       "type": "Physical"
     },
     {
-      "label": "EMAPS",
+      "label": "Electricity Maps",
       "type": "Physical"
     },
     {

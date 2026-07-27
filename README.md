@@ -133,3 +133,16 @@ support/                          auxiliary spreadsheets used by parsing and plo
 	`common.py` and `plots.py`.
 
 Legacy note: `common.py` still accepts the older `shared` + `user` configuration format for backwards compatibility, but the repository now uses explicit per-database paths by default.
+
+## Corrections
+
+- **2026-07-27 — SM2 unit label (blogpost Figure 1).** In
+	`Citterio_JIE_2026_SM2.xlsx`, sheet *LCCI by technology*, the 29 IPCC and
+	NREL life-cycle rows were labelled `kg/kWh` in the `Unit` column while their
+	`GWP100` values are actually in `g/kWh` (e.g. IPCC coal = 820, natural gas =
+	490). The blogpost pipeline (`blogpost/query_figure1.py`) multiplies
+	`kg/kWh` values by 1000, so those points were inflated ×1000 in Figure 1
+	(life-cycle view) — e.g. coal ≈ 1,050,000 gCO₂eq/kWh. The `Unit` label was
+	corrected to `g/kWh` (values unchanged); the numbers themselves were always
+	the intended g/kWh. Only the IPCC/NREL life-cycle series were affected;
+	direct factors and all other sources were already correct.

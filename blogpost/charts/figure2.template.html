@@ -13,13 +13,13 @@
   }
   @media (prefers-color-scheme:dark){ :root:where(:not([data-theme="light"])) .fig2{
     color-scheme:dark;
-    --surface-1:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
+    --surface-1:#0f1115; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
     --grid:#2c2c2a; --axis:#3a3a37; --ring:rgba(255,255,255,0.14);
     --mono:#d95926; --phys:#3987e5; --btn:#26261f;
   }}
   :root[data-theme="dark"] .fig2{
     color-scheme:dark;
-    --surface-1:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
+    --surface-1:#0f1115; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
     --grid:#2c2c2a; --axis:#3a3a37; --ring:rgba(255,255,255,0.14);
     --mono:#d95926; --phys:#3987e5; --btn:#26261f;
   }
@@ -98,7 +98,7 @@
 
 <div class="fig2" data-palette="#eb6834,#2a78d6">
   <h3>Carbon footprint and intensity of electricity, by country and data source</h3>
-  <p class="sub">Live from nxbase — each marker is one data source's estimate
+  <p class="sub">Each marker is one data source's estimate
     for a country; <b class="mono">colour = natively monetary</b> (converted to a physical basis via electricity prices) vs
     <b class="phys">natively physical</b>, shape = source. Filter by scope, year and methodology.
     The spread across markers is the methodological uncertainty.</p>
@@ -164,7 +164,7 @@ const F2 = __DATA__;
   const SHAPE = {
     "GTAP":"cross", "EXIOBASE ixi":"triR", "EXIOBASE pxp":"triL", "EMERGING":"plus",
     "EORA":"diamond", "GLORIA":"triD", "EMBER":"star", "NREL":"hex", "IPCC":"pent",
-    "JRC":"circle", "EMAPS":"square", "Egrid":"octagon", "nxsut 3.0":"triU"
+    "JRC":"circle", "Electricity Maps":"square", "Egrid":"octagon", "nxsut 3.0":"triU"
   };
   const TYPECLS = {Monetary:"mono", Physical:"phys"};
 
@@ -174,10 +174,10 @@ const F2 = __DATA__;
     "GTAP":"IO", "EXIOBASE ixi":"IO", "EXIOBASE pxp":"IO", "EMERGING":"IO",
     "EORA":"IO", "GLORIA":"IO", "nxsut 3.0":"IO",
     "NREL":"LCA", "IPCC":"LCA", "JRC":"LCA",
-    "EMBER":"other", "Egrid":"other", "EMAPS":"other"
+    "EMBER":"other", "Egrid":"other", "Electricity Maps":"other"
   };
   const METHODS = ["IO","LCA","other"];
-  const DISPLAY = {"nxsut 3.0":"NXSUT 3.0"};      // display label overrides
+  const DISPLAY = {"nxsut 3.0":"nxsut 3.0"};      // display label overrides
   const disp = s => DISPLAY[s] || s;
   const methodOn = src => state.methods.has(METHOD[src] || "other");
 

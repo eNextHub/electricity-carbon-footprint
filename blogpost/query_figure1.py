@@ -103,7 +103,7 @@ def _io_records(api_url, source_short, label):
 def build(api_url=API_URL):
     records = _sm2_records()
     records += _io_records(api_url, "NXS30.GHG.Y23", "nxsut 3.0")
-    records += _io_records(api_url, "EX3318h.GHG", "EX3h")
+    records += _io_records(api_url, "EX3318h.GHG", "EXIOBASE Hybrid")
     techs = sorted({r["tech"] for r in records})
     return {"records": records, "technologies": techs,
             "clean": sorted(t for t in techs if t in CLEAN)}

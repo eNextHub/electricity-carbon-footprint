@@ -47,7 +47,7 @@ SOURCES: dict[str, tuple[str, str, dict[str, str]]] = {
             {"direct": "Intensity", "lifecycle": "Footprint"}),
     "EMBER": ("EMBER Yearly Electricity Data (CO2 intensity) 2025", "Physical", {"lifecycle": "Intensity"}),
     "Egrid": ("eGRID — US electricity GHG intensity (Citterio elaborated)", "Physical", {"direct": "Intensity"}),
-    "EMAPS": ("Electricity Maps — electricity GHG EF (Citterio elaborated)", "Physical",
+    "Electricity Maps": ("Electricity Maps — electricity GHG EF (Citterio elaborated)", "Physical",
               {"direct": "Intensity", "lifecycle": "Footprint"}),
     "EORA": ("Eora26 — electricity GHG EF (Citterio elaborated)", "Monetary",
              {"direct": "Intensity", "lifecycle": "Footprint"}),

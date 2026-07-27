@@ -13,13 +13,13 @@
   }
   @media (prefers-color-scheme:dark){ :root:where(:not([data-theme="light"])) .fig1{
     color-scheme:dark;
-    --surface-1:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
+    --surface-1:#0f1115; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
     --grid:#2c2c2a; --axis:#3a3a37; --ring:rgba(255,255,255,0.14);
     --foss:#d95926; --lowc:#3987e5; --btn:#26261f;
   }}
   :root[data-theme="dark"] .fig1{
     color-scheme:dark;
-    --surface-1:#1a1a19; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
+    --surface-1:#0f1115; --ink:#fff; --ink-2:#c3c2b7; --muted:#8f8d86;
     --grid:#2c2c2a; --axis:#3a3a37; --ring:rgba(255,255,255,0.14);
     --foss:#d95926; --lowc:#3987e5; --btn:#26261f;
   }
@@ -64,6 +64,7 @@
   .f1-med{stroke-width:2.4} .f1-med.foss{stroke:var(--foss)} .f1-med.lowc{stroke:var(--lowc)}
   .f1-mean{stroke-width:1.4; stroke-dasharray:2 2; opacity:.85} .f1-mean.foss{stroke:var(--foss)} .f1-mean.lowc{stroke:var(--lowc)}
   .f1-out{opacity:.5} .f1-out.foss{fill:var(--foss)} .f1-out.lowc{fill:var(--lowc)}
+  .f1-pt{opacity:.92} .f1-pt.foss{fill:var(--foss)} .f1-pt.lowc{fill:var(--lowc)}
   .f1-hit{fill:transparent; cursor:pointer}
   .f1-note{font-size:.76rem; color:var(--muted); padding:10px 2px}
   .f1-tt{position:fixed; z-index:30; pointer-events:none; background:var(--ink); color:var(--surface-1);
@@ -122,7 +123,7 @@
   <div class="f1-wrap" id="f1-wrap"></div>
   <div class="f1-tablewrap" id="f1-tablewrap" hidden></div>
   <p class="foot">Physical-unit emission factors by technology, EU27 + US, gCO₂eq/kWh. The input–output sources
-    <b>nxsut&nbsp;3.0</b> and <b>EX3h</b> (EXIOBASE Hybrid) are <b>live from nxbase</b> — one point per country × technology.
+    <b>nxsut&nbsp;3.0</b> and the <b>EXIOBASE Hybrid</b> contribute one point per country × technology.
     The literature (Electricity&nbsp;Maps, IPCC, NREL, Ecoinvent) is the article's supplementary distribution:
     Citterio et al. (2026), <a href="https://doi.org/10.1007/s44498-026-00148-3">doi:10.1007/s44498-026-00148-3</a>.
     Life-cycle axis capped at 2500&nbsp;gCO₂eq/kWh (outliers beyond drawn at the edge).</p>
@@ -137,16 +138,14 @@ const F1 = __DATA__;
   const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const srcsEl = root.querySelector('#f1-srcs');
   const state = {flow:"lifecycle", clean:"all", view:"chart", srcHidden:new Set()};
-  const NXBASE_SRC = new Set(["nxsut 3.0","EX3h"]);
+  const NXBASE_SRC = new Set(["nxsut 3.0","EXIOBASE Hybrid"]);
   const CAP = {direct:{all:1600, clean:120}, lifecycle:{all:2500, clean:320}};
 
   function renderSrcs(){
     const present=[...new Set(F1.records.filter(r=>r.flow===state.flow).map(r=>r.source))];
-    const chip=(s,cls)=>`<button class="f1-src${cls}" data-src="${esc(s)}" aria-pressed="${!state.srcHidden.has(s)}"><span class="dot"></span><span class="nm">${esc(s)}</span></button>`;
+    const chip=(s,cls)=>`<button class="f1-src${cls}" data-src="${esc(s)}" aria-pressed="${!state.srcHidden.has(s)}" title="Click to show/hide · double-click to isolate"><span class="dot"></span><span class="nm">${esc(s)}</span></button>`;
     const nx=present.filter(s=>NXBASE_SRC.has(s)), lit=present.filter(s=>!NXBASE_SRC.has(s));
-    let h='';
-    if(nx.length){ h+=`<span class="f1-srclab">nxbase live</span>`+nx.map(s=>chip(s,'')).join(''); }
-    if(lit.length){ h+=`<span class="f1-srcdiv"></span><span class="f1-srclab">Literature</span>`+lit.map(s=>chip(s,' lit')).join(''); }
+    const h=[...nx, ...lit].map(s=>chip(s,'')).join('');
     srcsEl.innerHTML=h;
   }
 
@@ -168,8 +167,17 @@ const F1 = __DATA__;
     const recs=F1.records.filter(r=>r.flow===state.flow && (state.clean==='all' || r.clean) && !state.srcHidden.has(r.source));
     const byT={};
     recs.forEach(r=>{ (byT[r.tech] ||= {tech:r.tech, clean:r.clean, vals:[]}).vals.push(r.value); });
-    const rows=Object.values(byT).filter(o=>o.vals.length>=3);
-    rows.forEach(o=> o.st=boxStats(o.vals));
+    const rows=Object.values(byT).filter(o=>o.vals.length>=1);
+    rows.forEach(o=>{
+      o.sparse = o.vals.length < 3;   // too few for a distribution -> show as points
+      if(o.sparse){
+        const s=[...o.vals].sort((a,b)=>a-b);
+        const med = s.length===2 ? (s[0]+s[1])/2 : s[0];
+        o.st = {n:s.length, med, mean:med, q1:s[0], q3:s[s.length-1], wlo:s[0], whi:s[s.length-1], out:[], min:s[0], max:s[s.length-1], pts:s};
+      } else {
+        o.st = boxStats(o.vals);
+      }
+    });
     rows.sort((a,b)=> b.st.med - a.st.med);
     return rows;
   }
@@ -201,15 +209,19 @@ const F1 = __DATA__;
       const y=yc(i), cls=o.clean?'lowc':'foss', st=o.st;
       s+=`<g class="f1-row"><rect class="f1-rowbg" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}"/>`;
       s+=`<text class="f1-ylab" x="${M.l-10}" y="${y+4}" text-anchor="end">${esc(o.tech)}</text>`;
-      s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y}" x2="${x(st.whi)}" y2="${y}"/>`;
-      s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y-bh*0.32}" x2="${x(st.wlo)}" y2="${y+bh*0.32}"/>`;
-      s+=`<line class="f1-wk ${cls}" x1="${x(st.whi)}" y1="${y-bh*0.32}" x2="${x(st.whi)}" y2="${y+bh*0.32}"/>`;
-      s+=`<rect class="f1-box ${cls}" x="${x(st.q1)}" y="${y-bh/2}" width="${Math.max(0.5,x(st.q3)-x(st.q1))}" height="${bh}" rx="1.5"/>`;
-      s+=`<line class="f1-mean ${cls}" x1="${x(st.mean)}" y1="${y-bh/2}" x2="${x(st.mean)}" y2="${y+bh/2}"/>`;
-      s+=`<line class="f1-med ${cls}" x1="${x(st.med)}" y1="${y-bh/2-1}" x2="${x(st.med)}" y2="${y+bh/2+1}"/>`;
-      st.out.forEach(v=>{ s+=`<circle class="f1-out ${cls}" cx="${x(v).toFixed(1)}" cy="${y}" r="2.6"/>`; });
+      if(o.sparse){
+        st.pts.forEach(v=>{ s+=`<circle class="f1-pt ${cls}" cx="${x(v).toFixed(1)}" cy="${y}" r="3.6"/>`; });
+      } else {
+        s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y}" x2="${x(st.whi)}" y2="${y}"/>`;
+        s+=`<line class="f1-wk ${cls}" x1="${x(st.wlo)}" y1="${y-bh*0.32}" x2="${x(st.wlo)}" y2="${y+bh*0.32}"/>`;
+        s+=`<line class="f1-wk ${cls}" x1="${x(st.whi)}" y1="${y-bh*0.32}" x2="${x(st.whi)}" y2="${y+bh*0.32}"/>`;
+        s+=`<rect class="f1-box ${cls}" x="${x(st.q1)}" y="${y-bh/2}" width="${Math.max(0.5,x(st.q3)-x(st.q1))}" height="${bh}" rx="1.5"/>`;
+        s+=`<line class="f1-mean ${cls}" x1="${x(st.mean)}" y1="${y-bh/2}" x2="${x(st.mean)}" y2="${y+bh/2}"/>`;
+        s+=`<line class="f1-med ${cls}" x1="${x(st.med)}" y1="${y-bh/2-1}" x2="${x(st.med)}" y2="${y+bh/2+1}"/>`;
+        st.out.forEach(v=>{ s+=`<circle class="f1-out ${cls}" cx="${x(v).toFixed(1)}" cy="${y}" r="2.6"/>`; });
+      }
       // hover hit
-      s+=`<rect class="f1-hit" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}" data-t="${esc(o.tech)}" data-n="${st.n}" data-med="${st.med.toFixed(1)}" data-q1="${st.q1.toFixed(1)}" data-q3="${st.q3.toFixed(1)}" data-mean="${st.mean.toFixed(1)}" data-lo="${st.min.toFixed(1)}" data-hi="${st.max.toFixed(1)}"/>`;
+      s+=`<rect class="f1-hit" x="0" y="${M.t+i*rowH}" width="${W}" height="${rowH}" data-t="${esc(o.tech)}" data-n="${st.n}" data-sparse="${o.sparse?1:0}" data-vals="${o.sparse? st.pts.map(v=>v.toFixed(1)).join(', ') : ''}" data-med="${st.med.toFixed(1)}" data-q1="${st.q1.toFixed(1)}" data-q3="${st.q3.toFixed(1)}" data-mean="${st.mean.toFixed(1)}" data-lo="${st.min.toFixed(1)}" data-hi="${st.max.toFixed(1)}"/>`;
       s+=`</g>`;
     });
     s+=`</svg>`;
@@ -229,7 +241,11 @@ const F1 = __DATA__;
   const tt=document.createElement('div'); tt.className='f1-tt'; tt.hidden=true; root.appendChild(tt);
   wrap.addEventListener('pointermove', e=>{
     const h=e.target.closest('.f1-hit'); if(!h){ tt.hidden=true; return; }
-    tt.innerHTML=`<b>${esc(h.dataset.t)}</b> · ${h.dataset.n} datapoints<br><span class="v">median ${h.dataset.med}</span> gCO₂eq/kWh<br><span class="r">IQR ${h.dataset.q1}–${h.dataset.q3} · mean ${h.dataset.mean} · range ${h.dataset.lo}–${h.dataset.hi}</span>`;
+    if(h.dataset.sparse==='1'){
+      tt.innerHTML=`<b>${esc(h.dataset.t)}</b> · ${h.dataset.n} reference value${h.dataset.n>1?'s':''}<br><span class="v">${h.dataset.vals}</span> gCO₂eq/kWh<br><span class="r">too few for a distribution — shown as points</span>`;
+    } else {
+      tt.innerHTML=`<b>${esc(h.dataset.t)}</b> · ${h.dataset.n} datapoints<br><span class="v">median ${h.dataset.med}</span> gCO₂eq/kWh<br><span class="r">IQR ${h.dataset.q1}–${h.dataset.q3} · mean ${h.dataset.mean} · range ${h.dataset.lo}–${h.dataset.hi}</span>`;
+    }
     tt.hidden=false;
     const pad=14; let lx=e.clientX+pad, ly=e.clientY+pad, bb=tt.getBoundingClientRect();
     if(lx+bb.width>innerWidth-8) lx=e.clientX-bb.width-pad;
@@ -240,7 +256,29 @@ const F1 = __DATA__;
 
   root.querySelectorAll('#f1-flow button').forEach(b=> b.addEventListener('click', ()=>{ state.flow=b.dataset.flow; render(); }));
   root.querySelectorAll('#f1-clean button').forEach(b=> b.addEventListener('click', ()=>{ state.clean=b.dataset.clean; render(); }));
-  srcsEl.addEventListener('click', e=>{ const b=e.target.closest('.f1-src'); if(!b) return; const s=b.dataset.src; if(state.srcHidden.has(s)) state.srcHidden.delete(s); else state.srcHidden.add(s); render(); });
+  function presentF1Srcs(){ return [...new Set(F1.records.filter(r=>r.flow===state.flow).map(r=>r.source))]; }
+  function toggleSrc(s){ if(state.srcHidden.has(s)) state.srcHidden.delete(s); else state.srcHidden.add(s); render(); }
+  function isolateSrc(s){                                     // double-click: only this source
+    const others=presentF1Srcs().filter(x=>x!==s);
+    const alreadySolo = !state.srcHidden.has(s) && others.every(x=>state.srcHidden.has(x));
+    state.srcHidden = alreadySolo ? new Set() : new Set(others);   // toggle: re-double-click restores all
+    render();
+  }
+  let srcClickTimer=null;
+  srcsEl.addEventListener('click', e=>{
+    const b=e.target.closest('.f1-src'); if(!b) return;
+    if(srcClickTimer) return;                                 // second click of a dblclick — ignore
+    const s=b.dataset.src;
+    srcClickTimer=setTimeout(()=>{ srcClickTimer=null; toggleSrc(s); }, 200);
+  });
+  srcsEl.addEventListener('dblclick', e=>{
+    const b=e.target.closest('.f1-src'); if(!b) return;
+    clearTimeout(srcClickTimer); srcClickTimer=null; isolateSrc(b.dataset.src);
+  });
+  srcsEl.addEventListener('keydown', e=>{
+    const b=e.target.closest('.f1-src'); if(!b) return;
+    if(e.key==='i' || e.key==='I'){ e.preventDefault(); isolateSrc(b.dataset.src); }
+  });
   root.querySelectorAll('#f1-view button').forEach(b=> b.addEventListener('click', ()=>{
     state.view=b.dataset.view;
     root.querySelectorAll('#f1-view button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); });

@@ -319,11 +319,25 @@ const F1 = __DATA__;
     img.onerror=()=>URL.revokeObjectURL(url);
     img.src=url;
   }
-  function _composeAndDownload(items, filename){
+  function _lum(rgb){ const m=(rgb||'').match(/\d+(\.\d+)?/g); return m ? 0.299*+m[0]+0.587*+m[1]+0.114*+m[2] : 255; }
+  async function _loadLogo(dark){
+    const url = dark ? '/img/eNextGen_logo_transparent_white.png' : '/img/eNextGen_logo_transparent_black.png';
+    try{
+      const r = await fetch(url); if(!r.ok) return null;
+      const blob = await r.blob();
+      const uri = await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=()=>res(null); fr.readAsDataURL(blob); });
+      if(!uri) return null;
+      const dim = await new Promise(res=>{ const im=new Image(); im.onload=()=>res({w:im.naturalWidth,h:im.naturalHeight}); im.onerror=()=>res(null); im.src=uri; });
+      return dim ? {uri, w:dim.w, h:dim.h} : null;
+    }catch(e){ return null; }
+  }
+  async function _composeAndDownload(items, filename, title){
     const plot=wrap.querySelector('svg.plot'); if(!plot) return;
     const vb=plot.viewBox.baseVal, W=Math.round(vb.width||900), H=Math.round(vb.height||600);
-    const ink=getComputedStyle(root).color||'#111', bg=_bgOf(root), PAD=16, FS=13, ROWH=22, GAP=16;
-    const title=(root.querySelector('h3')?.textContent||'').trim(), TITLE_H=title?30:0;
+    const bg=_bgOf(root), ink=getComputedStyle(root).color||'#111', dark=_lum(bg)<128;
+    const PAD=16, FS=13, ROWH=22, GAP=16, LOGO_H=30;
+    const logo=await _loadLogo(dark);
+    const TITLE_H = (title||logo) ? Math.max(34, LOGO_H+14) : 0;
     let lx=PAD, rows=1, parts=[];
     items.forEach(it=>{
       const gw=it.glyph?_glyphW(it.glyph):0, sw=it.swatch?16:0, tw=it.text.length*6.7 + (gw?gw+4:0) + sw;
@@ -336,9 +350,11 @@ const F1 = __DATA__;
     });
     const legH=rows*ROWH+6, totalH=TITLE_H+H+legH+PAD;
     const pc=_inlinedClone(plot); pc.setAttribute('x',0); pc.setAttribute('y',TITLE_H); pc.setAttribute('width',W); pc.setAttribute('height',H); pc.removeAttribute('style');
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${totalH}" viewBox="0 0 ${W} ${totalH}"><rect width="${W}" height="${totalH}" fill="${bg}"/>`
-      + (title?`<text x="${PAD}" y="21" font-size="17" font-weight="600" fill="${ink}" font-family="system-ui,-apple-system,sans-serif">${esc(title)}</text>`:'')
-      + pc.outerHTML + `<g transform="translate(0,${TITLE_H+H+4})">${parts.join('')}</g></svg>`;
+    let head='';
+    if(logo){ const lw=Math.round(LOGO_H*logo.w/logo.h); head+=`<image xlink:href="${logo.uri}" href="${logo.uri}" x="${W-PAD-lw}" y="${Math.round((TITLE_H-LOGO_H)/2)}" width="${lw}" height="${LOGO_H}"/>`; }
+    if(title){ head+=`<text x="${PAD}" y="${Math.round(TITLE_H/2)+6}" font-size="17" font-weight="600" fill="${ink}" font-family="system-ui,-apple-system,sans-serif">${esc(title)}</text>`; }
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${totalH}" viewBox="0 0 ${W} ${totalH}"><rect width="${W}" height="${totalH}" fill="${bg}"/>`
+      + head + pc.outerHTML + `<g transform="translate(0,${TITLE_H+H+4})">${parts.join('')}</g></svg>`;
     _rasterize(svg, W, totalH, filename);
   }
   function _f1LegendItems(){
@@ -353,7 +369,10 @@ const F1 = __DATA__;
     return items;
   }
   root.querySelector('#f1-dl').addEventListener('click', ()=>{
-    _composeAndDownload(_f1LegendItems(), `electricity-by-technology_${state.flow}_${state.clean}.jpg`);
+    const scope = state.flow==='direct' ? 'Direct' : 'Life-cycle';
+    const cleanNote = state.clean==='clean' ? ', low-carbon only' : '';
+    _composeAndDownload(_f1LegendItems(), `electricity-by-technology_${state.flow}${state.clean==='clean'?'_low-carbon':''}.jpg`,
+      `Carbon intensity of electricity by technology — ${scope}${cleanNote}`);
   });
 
   render();

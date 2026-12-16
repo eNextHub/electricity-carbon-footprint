@@ -1,0 +1,89 @@
+# Electricity carbon footprint | Workflow
+
+[↑ Wiki](../README.md)
+
+## What this repository does
+
+The workflow computes electricity-related GHG intensity and footprint results
+for the database combinations configured in `database_properties.py`, including:
+
+- EXIOBASE monetary IOT releases (`ixi` and `pxp` systems)
+- EXIOBASE hybrid results (`3.3.18_shocked`)
+- EORA26
+- EMERGING
+- GTAP
+- GLORIA
+
+Each run exports long-form CSV files, which are then converted from monetary
+units to `g/kWh` using country-year electricity prices and merged with
+additional non-IO sources into a single physical comparison table.
+
+## Repository layout
+
+```
+common.py                         path resolution, GHG reshaping, CSV export helpers
+database_properties.py            database versions, years, systems, GWP factors, labels
+paths.yml                         full local path templates for each database
+plots.py                          plotting helpers for Figure 2
+wiki/                             workflow, methods and usage notes
+run.ipynb                         main execution notebook, one section per database
+emission factors/                 physical comparison inputs and merged outputs
+	input-output tables/            exported IO-based emissions tables used in the physical conversion step
+	other sources.xlsx              non-IO comparison sources appended in the notebook
+	physical_efs.csv                merged physical comparison table in g/kWh
+plots/                            generated figure outputs
+	figures/                        exported SVG/JPG/TIFF versions of Figure 2
+support/                          auxiliary spreadsheets used by parsing and plotting
+	EXIOBASE_ixi_aggregation.xlsx   EXIOBASE ixi aggregation mapping
+	EXIOBASE_pxp_aggregation.xlsx   EXIOBASE pxp aggregation mapping
+	Electricity_Prices.xlsx         local country-year prices for unit conversion (excluded from Git)
+```
+
+## Requirements
+
+- Python environment with the dependencies used by the notebook and helper scripts
+- A local MARIO installation with `Database.calc_ghg` available
+- Access to local copies of the input-output databases referenced in `paths.yml`
+- Plotting dependencies used in the notebook, including `matplotlib`
+- Optional exchange-rate and country-code helpers used in the physical-unit conversion step (`forex_python`, `country_converter`)
+
+## How to use it
+
+1. Configure your data paths in `paths.yml`.
+	Each database entry is a full local path template. Update those paths so they point to the local copies of the databases you intend to run.
+
+	This is intentionally explicit: the repository no longer relies on a separate `shared` root plus user initials to reconstruct the full paths.
+
+2. Prepare the Python environment.
+	Activate the environment you use for MARIO and make sure the MARIO version you are running exposes `Database.calc_ghg`.
+
+3. Open `run.ipynb`.
+	The notebook is the main entry point. Each section loads one database, computes the aggregated GHG indicator, filters the electricity activities or commodities of interest, and exports a CSV to `export_dir` (currently `emission factors/input-output tables/monetary`).
+
+4. Run only the database sections you need.
+	The available versions, years, systems, GWP factors, and electricity labels are defined in `database_properties.py`.
+
+5. Convert the monetary results to physical units.
+	Provide `support/Electricity_Prices.xlsx` locally with Region, Year and Value in EUR/kWh. Check that the input folder in this cell matches the export destination. The notebook converts all selected monetary estimates to `g/kWh` using the electricity-price table in `support/Electricity_Prices.xlsx`, harmonises country codes, and writes the combined table to `emission factors/physical_efs.csv`.
+
+6. Generate Figure 2.
+	The plotting cell loads `physical_efs.csv`, maps each source to the plotting labels used in the manuscript, and creates the 4-panel comparison figure.
+
+7. Export high-resolution figures.
+	The final notebook cell saves the current figure to `plots/figures/` in `svg`, `jpg`, and `tiff` formats.
+
+## Outputs
+
+- Per-database CSV files named from database, table, version, system, and year
+- `emission factors/physical_efs.csv`, a merged table harmonised to `g/kWh`
+- High-resolution figure exports in `plots/figures/`
+
+## Adapting the repository
+
+- To run the project on another machine, replace the absolute path templates in `paths.yml` with paths valid on that machine.
+- To change years, versions, systems, or electricity labels, edit
+	`database_properties.py`.
+- To change export behaviour or output naming, update the helpers in
+	`common.py` and `plots.py`.
+
+Legacy note: `common.py` still accepts the older `shared` + `user` configuration format for backwards compatibility, but the repository now uses explicit per-database paths by default.
